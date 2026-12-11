@@ -65,6 +65,24 @@ python step2_chunking_demo.py
 
 All results are saved into the `outputs/` folder.
 
+## 3a. Interactive website (Streamlit)
+
+`streamlit_app.py` is a 7-tab website: Overview, Case Study Maths, Cost Calculator (sliders), Chunking Lab
+(cut the SOPs yourself), Ask a Question (see what each strategy retrieves), Fairness and Viva Prep.
+
+Run it on your laptop:
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Put it online for free: go to **share.streamlit.io** → sign in with GitHub → **Create app** →
+repository `ForgefriendT/ajanta-chunking-case-study`, branch `main`, main file `streamlit_app.py` → **Deploy**.
+
 ## 4. Where is each task answered?
 
 | Task | Report section | Code that proves it |
@@ -86,6 +104,8 @@ All results are saved into the `outputs/` folder.
 ajanta-chunking-case-study/
 ├── README.md                          ← you are here
 ├── run_all.py                         ← runs everything in order
+├── streamlit_app.py                   ← the interactive website
+├── requirements.txt                   ← packages the website needs
 ├── step1_case_study_calculations.py   ← maths for Tasks 85.2, 85.3, 85.5 (uses the exam's numbers)
 ├── step2_chunking_demo.py             ← real demo: chunk 4 sample SOPs 3 ways and test them
 │
