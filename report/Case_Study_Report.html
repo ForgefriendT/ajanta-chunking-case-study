@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chunking Strategies for Safety SOPs - Ajanta Cement Works - Fauzan Baig</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --ink: #1d1f23; --ink-2: #555b66; --ink-3: #8a909a; --rule: #e3e5e9; --tint: #f5f6f8;
+    --accent: #1757ac; --accent-tint: #eaf2fc;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894;
+    --good: #0b7a3b; --good-tint: #e8f6ee; --warn: #9a5b00; --warn-tint: #fff5e0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+         font-size: 9.8pt; line-height: 1.45; background: #fff; }
+  .page { max-width: 820px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
+  h2 { font-size: 16pt; margin: 22px 0 6px; padding-top: 6px; color: var(--ink); }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  h3 { font-size: 11.5pt; margin: 16px 0 5px; color: var(--accent); }
+  h4 { font-size: 10.5pt; margin: 14px 0 4px; }
+  p { margin: 6px 0 10px; }
+  ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  code, .mono { font-family: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace; font-size: 9pt; }
+  code { background: var(--tint); padding: 1px 4px; border-radius: 3px; }
+  .section-lead { color: var(--ink-2); margin-top: 0; }
+  .task-tag { display: inline-block; font-size: 8.5pt; font-weight: 600; letter-spacing: .04em; color: var(--accent);
+              background: var(--accent-tint); border-radius: 4px; padding: 1px 7px; margin-bottom: 4px; }
+
+  /* ---------- cover ---------- */
+  .cover { min-height: 1040px; display: flex; flex-direction: column; padding: 70px 0 40px; }
+  .cover .course { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .cover h1 { font-size: 30pt; margin: 18px 0 10px; letter-spacing: -.01em; }
+  .cover .subtitle { font-size: 13pt; color: var(--ink-2); max-width: 620px; }
+  .cover .meta-band { margin-top: 26px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-size: 9pt; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 11px; color: var(--ink-2); }
+  .student-card { margin-top: auto; border-top: 3px solid var(--accent); padding-top: 18px; display: grid;
+                  grid-template-columns: 160px 1fr; row-gap: 7px; font-size: 11pt; }
+  .student-card .label { color: var(--ink-3); font-size: 9.5pt; text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+  .student-card .value { font-weight: 600; }
+
+  /* ---------- boxes ---------- */
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-tint); padding: 9px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+  .callout.good { border-color: var(--good); background: var(--good-tint); }
+  .callout.warn { border-color: var(--warn); background: var(--warn-tint); }
+  .callout h4 { margin-top: 0; }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+  .kpi { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+  .kpi .big { font-size: 15pt; white-space: nowrap; font-weight: 700; line-height: 1.1; }
+  .kpi .small { font-size: 8.5pt; color: var(--ink-2); }
+  .beginner { border: 1px dashed #b9c3d1; border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: #fbfcfd; }
+  .beginner .who { font-size: 8.5pt; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.5pt; }
+  th { text-align: left; font-weight: 600; color: var(--ink-2); border-bottom: 1.5px solid var(--ink-3); padding: 6px 8px; font-size: 8.8pt; }
+  td { border-bottom: 1px solid var(--rule); padding: 4px 8px; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { background: var(--good-tint); }
+  .caption { font-size: 8.8pt; color: var(--ink-3); margin-top: -8px; margin-bottom: 14px; }
+
+  /* ---------- pipeline diagram ---------- */
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin: 14px 0 6px; }
+  .pipe-step { flex: 1; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 9px; font-size: 8.8pt; background: #fff; }
+  .pipe-step b { display: block; font-size: 9.5pt; margin-bottom: 2px; }
+  .pipe-step.hl { border: 2px solid var(--accent); background: var(--accent-tint); }
+  .pipe-arrow { align-self: center; color: var(--ink-3); padding: 0 4px; font-size: 13pt; }
+
+  /* ---------- strategy legend & bars ---------- */
+  .legend { display: flex; gap: 16px; font-size: 9pt; color: var(--ink-2); margin: 6px 0 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin: 8px 0 14px; }
+  .chart { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px 8px; }
+  .chart h4 { margin: 0 0 2px; font-size: 9.8pt; }
+  .chart .note { font-size: 8.3pt; color: var(--ink-3); margin-bottom: 6px; }
+  .bar-row { display: grid; grid-template-columns: 92px 1fr 58px; align-items: center; gap: 8px; margin: 5px 0; font-size: 8.8pt; }
+  .bar-row .who { color: var(--ink-2); }
+  .bar-track { height: 14px; position: relative; border-left: 1px solid var(--ink-3); }
+  .bar { height: 100%; border-radius: 0 4px 4px 0; background: var(--c); }
+  .bar-row .val { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  /* ---------- SOP cut illustration ---------- */
+  .chunk-box { border-radius: 8px; padding: 9px 12px; margin: 6px 0; font-size: 9pt; border: 1px solid var(--rule); }
+  .chunk-box .tag { font-size: 8pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  .chunk-box.c1 { border-left: 5px solid var(--s1); }
+  .chunk-box.c2 { border-left: 5px solid #7aa7dc; background: #fafbfc; }
+  .cut-line { text-align: center; color: #c0392b; font-weight: 700; font-size: 8.8pt; letter-spacing: .04em; margin: 2px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  pre.code { background: #f7f8fa; border: 1px solid var(--rule); border-radius: 6px; padding: 9px 12px; font-size: 8.6pt;
+             line-height: 1.45; white-space: pre-wrap; margin: 8px 0 12px; }
+  .tree { font-family: "Cascadia Code", Consolas, Menlo, monospace; font-size: 8.7pt; background: #f7f8fa; border: 1px solid var(--rule);
+          border-radius: 6px; padding: 10px 14px; white-space: pre; line-height: 1.5; overflow-x: auto; }
+  .tree .c { color: var(--ink-3); }
+  .qa dt { font-weight: 600; margin-top: 9px; }
+  .qa dd { margin: 2px 0 0 0; color: var(--ink-2); }
+  .toc { columns: 2; column-gap: 28px; font-size: 10pt; padding-left: 18px; }
+  .toc li { break-inside: avoid; }
+  footer.end { margin: 36px 0 30px; padding-top: 10px; border-top: 1px solid var(--rule); font-size: 8.5pt; color: var(--ink-3); }
+
+  @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+  @media print {
+    .page { padding: 0; max-width: none; }
+    .cover { min-height: 250mm; padding-top: 30mm; }
+    .break-before { break-before: page; }
+    .avoid-break, table, .chart, .callout, .chunk-box, .kpis, .pipeline { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ======================================================= COVER -->
+<section class="cover">
+  <div class="course">LLMs, RAG &amp; Agentic AI &middot; Case Study Report</div>
+  <h1>Comparing Chunking Strategies on Structured Safety Procedures</h1>
+  <div class="subtitle">Fixed, Recursive and Heading-Aware chunking for the RAG safety assistant of the
+    Ajanta Cement Works Safety Department &mdash; analysis, cost comparison, fairness review and recommendation.</div>
+  <div class="meta-band">
+    <span class="chip">Case Study 65 &middot; Tasks 85.1&ndash;85.5</span>
+    <span class="chip">Course Outcome CO5</span>
+    <span class="chip">Industry: Manufacturing &mdash; Cement Plant Safety</span>
+    <span class="chip">With working Python demo</span>
+  </div>
+
+  <div class="callout good" style="margin-top:40px;">
+    <h4>Recommendation in one line</h4>
+    <p>Adopt <b>S3 Heading-aware chunking</b>. It cuts missing-step answers by <b>73.7%</b> and mixed-SOP answers by
+      <b>81.8%</b> compared with fixed chunking, for only <b>Rs.&nbsp;247.50 more per month</b> &mdash; about
+      <b>Rs.&nbsp;0.065 per bad safety answer avoided</b>. Confirm it first with a token-matched re-run and an
+      expert-graded pilot (Section 7).</p>
+  </div>
+
+  <div class="student-card">
+    <div class="label">Name</div><div class="value">Fauzan Baig</div>
+    <div class="label">Roll No.</div><div class="value">150096724092</div>
+    <div class="label">Programme</div><div class="value">B.Tech CSE (2024&ndash;28), Semester 5</div>
+    <div class="label">Cohort</div><div class="value">Elon Musk</div>
+    <div class="label">Course</div><div class="value">LLMs, RAG &amp; Agentic AI</div>
+  </div>
+</section>
+
+<!-- ======================================================= CONTENTS -->
+<section class="break-before">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>Executive summary</li>
+    <li>Background in plain words: LLM, RAG, chunks</li>
+    <li>Task 85.1 &mdash; Understanding the strategies</li>
+    <li>Task 85.2 &mdash; Boundary defects</li>
+    <li>Task 85.3 &mdash; Comparing results and cost</li>
+    <li>Task 85.4 &mdash; Why headings help, and their limits</li>
+    <li>Task 85.5 &mdash; Fairness of the experiment</li>
+    <li>Final recommendation and follow-up experiment</li>
+    <li>The working Python demo</li>
+    <li>Appendix A &mdash; Repository and how to run</li>
+    <li>Appendix B &mdash; Glossary</li>
+    <li>Appendix C &mdash; Viva questions and answers</li>
+  </ol>
+
+  <!-- ======================================================= 1. SUMMARY -->
+  <h2><span class="num">1</span>Executive summary</h2>
+  <p class="section-lead">The safety assistant answers worker questions using the plant's 310 SOPs. It sometimes
+    <b>leaves out a step</b> or <b>mixes the PPE list of one procedure with another</b>. Both faults come from how
+    the SOPs were cut into pieces (&ldquo;chunks&rdquo;) before search.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="big">21.1% &rarr; 5.6%</div><div class="small">Missing-step answers, S1 &rarr; S3</div></div>
+    <div class="kpi"><div class="big">12.2% &rarr; 2.2%</div><div class="small">Mixed-SOP answers, S1 &rarr; S3</div></div>
+    <div class="kpi"><div class="big">0.62 &rarr; 0.86</div><div class="small">Recall@5, S1 &rarr; S3</div></div>
+    <div class="kpi"><div class="big">+Rs. 247.50</div><div class="small">Extra input cost per month, S3 vs S1</div></div>
+  </div>
+
+  <ul>
+    <li><b>Root cause.</b> Fixed chunking (S1) ignores the document's structure: 24.0% of its chunks start mid-sentence,
+      20.0% mix two sections and 4.2% mix two different SOPs.</li>
+    <li><b>Best strategy.</b> Heading-aware chunking (S3) keeps each numbered section whole and labels it with the SOP title
+      and section path. It wins on every quality metric.</li>
+    <li><b>Cost.</b> S3 sends longer prompts (2,050 vs 1,500 tokens) so input cost rises from Rs.&nbsp;675 to
+      Rs.&nbsp;922.50 per month. For a safety system this is negligible.</li>
+    <li><b>Caution.</b> The comparison is not perfectly fair: with the same k = 5, S3 gave the model 36.7% more text
+      than S1. The S1&ndash;S3 gap is statistically clear, but the S2&ndash;S3 gap is not yet proven with only 90 questions.
+      A token-matched re-run is proposed.</li>
+  </ul>
+</section>
+
+<!-- ======================================================= 2. BACKGROUND -->
+<section class="break-before">
+  <h2><span class="num">2</span>Background in plain words</h2>
+  <p class="section-lead">This section assumes no prior knowledge of LLMs.</p>
+
+  <h3>2.1 LLM</h3>
+  <p>A <b>Large Language Model</b> (LLM), such as the model behind a chatbot, is a program trained on huge amounts of text
+    to predict the next word. It writes fluent answers, but it does not know Ajanta's private SOPs, and if it is unsure it can
+    confidently make something up (&ldquo;hallucinate&rdquo;). For safety that is dangerous.</p>
+
+  <h3>2.2 RAG &mdash; Retrieval-Augmented Generation</h3>
+  <p>RAG fixes this with an &ldquo;open-book exam&rdquo;: before answering, the system <b>searches</b> the SOPs, pastes the most
+    relevant pieces into the prompt, and tells the LLM to answer only from them.</p>
+
+  <div class="pipeline avoid-break">
+    <div class="pipe-step"><b>1. SOP files</b>310 procedures with numbered sections</div><div class="pipe-arrow">&rarr;</div>
+    <div class="pipe-step hl"><b>2. Chunking</b>cut into small pieces<br><i>(this case study)</i></div><div class="pipe-arrow">&rarr;</div>
+    <div class="pipe-step"><b>3. Embedding</b>each chunk turned into a list of numbers (its &ldquo;meaning&rdquo;)</div><div class="pipe-arrow">&rarr;</div>
+    <div class="pipe-step"><b>4. Retrieve</b>find the k = 5 chunks closest to the question</div><div class="pipe-arrow">&rarr;</div>
+    <div class="pipe-step"><b>5. Generate</b>LLM writes the answer from those 5 chunks</div>
+  </div>
+  <p class="caption">Figure 1. A RAG pipeline. Only step 2 changed between S1, S2 and S3; everything else was kept the same.</p>
+
+  <div class="beginner">
+    <div class="who">The key idea</div>
+    The LLM can only use what is in the 5 retrieved chunks. If step 5 of a procedure sits in a chunk that was not retrieved,
+    the answer <b>will</b> miss step 5. If a chunk contains the end of one SOP and the start of another, the LLM <b>may</b>
+    mix them. So the way we cut the text decides what the LLM can see.
+  </div>
+
+  <h3>2.3 Words used in the tables</h3>
+  <table>
+    <tr><th style="width:24%">Term</th><th>Meaning in this case study</th></tr>
+    <tr><td><b>Token</b></td><td>A piece of a word that LLMs count (about 0.75 English words). Cost is charged per token.</td></tr>
+    <tr><td><b>Chunk</b></td><td>One piece of SOP text stored in the search index.</td></tr>
+    <tr><td><b>k = 5</b></td><td>The search returns the 5 best-matching chunks for every question.</td></tr>
+    <tr><td><b>Recall@5</b></td><td>Share of questions where <i>all</i> the chunks needed for a full answer were in the top 5. Higher is better.</td></tr>
+    <tr><td><b>Faithfulness</b></td><td>How far the answer sticks to the retrieved text without inventing anything (0 to 1). Higher is better.</td></tr>
+    <tr><td><b>Prompt tokens</b></td><td>How much text is sent to the LLM per question; it drives cost.</td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= 3. TASK 85.1 -->
+<section class="break-before">
+  <h2><span class="num">3</span>Task 85.1 &mdash; Understanding the strategies</h2>
+  <span class="task-tag">Task 85.1 (a)</span>
+  <h3>3.1 The three strategies</h3>
+  <table>
+    <tr><th style="width:17%">Strategy</th><th>How it cuts</th><th style="width:23%">Everyday comparison</th><th class="n">Chunks</th><th class="n">Avg tokens</th></tr>
+    <tr><td><b>S1 Fixed</b></td><td>Joins all 310 files into one long text and cuts every 300 tokens, no overlap. Never looks at sentences, steps or SOP boundaries.</td><td>Cutting a ribbon every 30&nbsp;cm, whatever is printed on it.</td><td class="n">9,800</td><td class="n">300</td></tr>
+    <tr><td><b>S2 Recursive</b></td><td>Splits at paragraph breaks first; if a piece is still too big, at sentence ends. Packs pieces up to 300 tokens and repeats the last ~50 tokens at the start of the next chunk (overlap).</td><td>Cutting a newspaper between paragraphs, with a little repeated text so nothing is lost on the fold.</td><td class="n">11,900</td><td class="n">270</td></tr>
+    <tr><td><b>S3 Heading-aware</b></td><td>One chunk per numbered section (Hazards, PPE, Steps, Emergency Response). Sections above 600 tokens are split between sub-steps. Each chunk starts with the SOP title and section path.</td><td>Cutting a manual along its own chapter lines and labelling every page with the chapter name.</td><td class="n">7,400</td><td class="n">410</td></tr>
+  </table>
+
+  <h3>3.2 Invented example: how fixed splitting cuts a 7-step procedure</h3>
+  <p>Take an invented SOP, <b>SOP-099: Ball Mill Liner Replacement</b>. Its title, Purpose, Hazards and PPE sections
+    use the first 230 tokens. Section 4 has 7 steps of about 17 tokens each. Fixed splitting cuts at token 300 &mdash;
+    which falls exactly after step 4:</p>
+
+  <div class="two-col avoid-break">
+    <div>
+      <div class="chunk-box c1"><div class="tag">Chunk 41 &middot; tokens 1&ndash;300</div>
+        SOP-099: Ball Mill Liner Replacement &hellip; 3. PPE: helmet, gloves, goggles&hellip;<br>
+        <b>4. Steps</b><br>
+        4.1 Stop the mill and apply the inching drive lock.<br>
+        4.2 Isolate the main motor and apply padlock and tag.<br>
+        4.3 Ventilate the mill for 30 minutes.<br>
+        4.4 Remove the manhole cover with the lifting tackle.
+      </div>
+      <div class="cut-line">&#9986; &nbsp;FIXED CUT AT TOKEN 300</div>
+      <div class="chunk-box c2"><div class="tag">Chunk 42 &middot; tokens 301&ndash;600</div>
+        4.5 Unbolt worn liners from the outside, top row first.<br>
+        4.6 Lift new liners in with the liner handler only.<br>
+        4.7 Torque all bolts and re-check after 8 hours of running.<br>
+        5. Emergency Response &hellip;
+      </div>
+    </div>
+    <div>
+      <h4>What happens to the question<br>&ldquo;What are the steps for ball mill liner replacement?&rdquo;</h4>
+      <ol>
+        <li>Chunk 41 contains &ldquo;Ball Mill Liner Replacement&rdquo; and &ldquo;Steps&rdquo;, so it matches strongly and is retrieved.</li>
+        <li>Chunk 42 contains steps 4.5&ndash;4.7 but <b>no SOP name</b> &mdash; it looks like generic &ldquo;unbolt, lift, torque&rdquo; text, so it ranks low and is not retrieved.</li>
+        <li>The LLM sees only steps 4.1&ndash;4.4 and answers with 4 steps. The most dangerous part &mdash; handling heavy liners &mdash; is <b>missing</b>.</li>
+      </ol>
+      <div class="callout warn"><p>This is exactly the &ldquo;answer with a missing step&rdquo; error in Table 85.2. Our Python demo
+        reproduces it on real text (Section 9).</p></div>
+    </div>
+  </div>
+
+  <span class="task-tag">Task 85.1 (b)</span>
+  <h3>3.3 Why S1 can produce chunks that contain two SOPs, and the fix</h3>
+  <p>S1 first <b>joins all files into one text</b>. The end of one SOP is directly followed by the start of the next.
+    A 300-token window does not know where a file ends, so whenever an SOP boundary falls inside a window, that chunk contains,
+    for example, the Emergency Response of SOP-014 followed by the title and PPE of SOP-015. If this chunk is retrieved, the LLM
+    sees two PPE lists with no clear label and can attribute one procedure's PPE to the other.</p>
+  <div class="callout good">
+    <h4>Simple fix</h4>
+    <p><b>Chunk each SOP file separately</b> (reset the cutter at the start of every file), so no chunk can ever cross a
+      document boundary. Also store the SOP ID as metadata on each chunk so search results can be filtered or labelled. The last
+      chunk of an SOP may then be shorter than 300 tokens &mdash; that is fine.</p>
+  </div>
+</section>
+
+<!-- ======================================================= 4. TASK 85.2 -->
+<section class="break-before">
+  <h2><span class="num">4</span>Task 85.2 &mdash; Boundary defects</h2>
+  <span class="task-tag">Task 85.2 (a)</span>
+  <h3>4.1 Percentage of S1 chunks with each defect</h3>
+  <p>Formula: <code>percentage = defective chunks &divide; 9,800 &times; 100</code></p>
+  <table>
+    <tr><th>Defect</th><th class="n">Chunks</th><th class="n">Calculation</th><th class="n">Percentage</th></tr>
+    <tr><td>Starts in the middle of a sentence</td><td class="n">2,350</td><td class="n">2,350 &divide; 9,800</td><td class="n"><b>23.98%</b></td></tr>
+    <tr><td>Contains text from two different sections</td><td class="n">1,960</td><td class="n">1,960 &divide; 9,800</td><td class="n"><b>20.00%</b></td></tr>
+    <tr><td>Contains text from two different SOPs</td><td class="n">410</td><td class="n">410 &divide; 9,800</td><td class="n"><b>4.18%</b></td></tr>
+  </table>
+  <p>Roughly <b>1 in 4</b> S1 chunks begins mid-sentence, <b>1 in 5</b> straddles two sections, and <b>1 in 24</b> straddles two procedures.</p>
+
+  <span class="task-tag">Task 85.2 (b)</span>
+  <h3>4.2 Linking boundary defects to the answer errors</h3>
+  <p>Each question retrieves 5 chunks, so even a small defect rate shows up often. If a share <i>p</i> of chunks is defective,
+    the chance that at least one of the 5 is defective is <code>1 &minus; (1 &minus; p)<sup>5</sup></code> (treating picks as random):</p>
+  <table>
+    <tr><th>Defect</th><th class="n">Share</th><th class="n">Chance per question</th><th>Error it causes</th></tr>
+    <tr><td>Starts mid-sentence</td><td class="n">23.98%</td><td class="n">74.6%</td><td rowspan="2"><b>Missing step</b> &mdash; 19 / 90 answers (21.1%)</td></tr>
+    <tr><td>Two different sections</td><td class="n">20.00%</td><td class="n">67.2%</td></tr>
+    <tr><td>Two different SOPs</td><td class="n">4.18%</td><td class="n">19.2%</td><td><b>Mixed SOP</b> &mdash; 11 / 90 answers (12.2%)</td></tr>
+  </table>
+
+  <h4>How &ldquo;starts mid-sentence&rdquo; and &ldquo;two sections&rdquo; cause missing steps</h4>
+  <ul>
+    <li>A step list cut in two puts the second half into a chunk with <b>no SOP name and no &ldquo;Steps&rdquo; heading</b>. Its meaning
+      becomes vague, so the search ranks it low and it is left out of the top 5 &mdash; the steps inside it never reach the LLM.</li>
+    <li>A chunk that begins mid-sentence (&ldquo;&hellip;below 60 &deg;C. 4.2 Isolate&hellip;&rdquo;) loses the subject of the sentence, so even if it is retrieved
+      the LLM may skip the broken fragment.</li>
+    <li>A chunk that holds the end of &ldquo;PPE&rdquo; and the start of &ldquo;Steps&rdquo; has a mixed meaning, so it matches neither PPE questions nor step questions well.</li>
+  </ul>
+  <h4>How &ldquo;two different SOPs&rdquo; causes mixed answers</h4>
+  <ul>
+    <li>A chunk containing the end of SOP-A and the start of SOP-B gives the LLM two unlabelled lists side by side. Asked
+      &ldquo;What PPE for kiln entry?&rdquo;, it can copy items from the neighbouring procedure. The 19.2% chance per question is
+      consistent with the 12.2% observed mixed-SOP rate (not every blended chunk misleads the LLM).</li>
+  </ul>
+  <div class="callout warn">
+    <h4>Data sanity check (critical observation)</h4>
+    <p>310 SOPs joined into one text have only <b>309 joins</b> between files, and each join can fall inside only one chunk. So at most
+      309 fixed chunks can contain two SOPs, yet the audit reports <b>410</b>. Either some files hold more than one SOP, or the audit also
+      counted cross-references (&ldquo;see SOP-027&rdquo;). This should be clarified with the safety team before the audit numbers are reused.</p>
+  </div>
+</section>
+
+<!-- ======================================================= 5. TASK 85.3 -->
+<section class="break-before">
+  <h2><span class="num">5</span>Task 85.3 &mdash; Comparing results and cost</h2>
+  <span class="task-tag">Task 85.3 (a)</span>
+  <h3>5.1 Error rates</h3>
+  <p>Formula: <code>error rate = wrong answers &divide; 90</code></p>
+  <table>
+    <tr><th>Strategy</th><th class="n">Missing-step rate</th><th class="n">Mixed-SOP rate</th><th class="n">Recall@5</th><th class="n">Faithfulness</th></tr>
+    <tr><td>S1 Fixed</td><td class="n">19 &divide; 90 = 21.1%</td><td class="n">11 &divide; 90 = 12.2%</td><td class="n">0.62</td><td class="n">0.84</td></tr>
+    <tr><td>S2 Recursive</td><td class="n">13 &divide; 90 = 14.4%</td><td class="n">9 &divide; 90 = 10.0%</td><td class="n">0.71</td><td class="n">0.88</td></tr>
+    <tr class="best"><td><b>S3 Heading-aware</b></td><td class="n"><b>5 &divide; 90 = 5.6%</b></td><td class="n"><b>2 &divide; 90 = 2.2%</b></td><td class="n"><b>0.86</b></td><td class="n"><b>0.93</b></td></tr>
+  </table>
+
+  <div class="legend"><span style="--c:var(--s1)">S1 Fixed</span><span style="--c:var(--s2)">S2 Recursive</span><span style="--c:var(--s3)">S3 Heading-aware</span></div>
+  <div class="charts">
+    <div class="chart">
+      <h4>Missing-step answers</h4><div class="note">% of 90 questions &middot; lower is better</div>
+      <div class="bar-row" title="S1 Fixed: 19 of 90 = 21.1%"><span class="who">S1 Fixed</span><div class="bar-track"><div class="bar" style="--c:var(--s1);width:84.4%"></div></div><span class="val">21.1%</span></div>
+      <div class="bar-row" title="S2 Recursive: 13 of 90 = 14.4%"><span class="who">S2 Recursive</span><div class="bar-track"><div class="bar" style="--c:var(--s2);width:57.8%"></div></div><span class="val">14.4%</span></div>
+      <div class="bar-row" title="S3 Heading-aware: 5 of 90 = 5.6%"><span class="who">S3 Heading</span><div class="bar-track"><div class="bar" style="--c:var(--s3);width:22.2%"></div></div><span class="val">5.6%</span></div>
+    </div>
+    <div class="chart">
+      <h4>Mixed-SOP answers</h4><div class="note">% of 90 questions &middot; lower is better</div>
+      <div class="bar-row" title="S1 Fixed: 11 of 90 = 12.2%"><span class="who">S1 Fixed</span><div class="bar-track"><div class="bar" style="--c:var(--s1);width:48.9%"></div></div><span class="val">12.2%</span></div>
+      <div class="bar-row" title="S2 Recursive: 9 of 90 = 10.0%"><span class="who">S2 Recursive</span><div class="bar-track"><div class="bar" style="--c:var(--s2);width:40%"></div></div><span class="val">10.0%</span></div>
+      <div class="bar-row" title="S3 Heading-aware: 2 of 90 = 2.2%"><span class="who">S3 Heading</span><div class="bar-track"><div class="bar" style="--c:var(--s3);width:8.9%"></div></div><span class="val">2.2%</span></div>
+    </div>
+    <div class="chart">
+      <h4>Recall@5</h4><div class="note">0 to 1 &middot; higher is better</div>
+      <div class="bar-row" title="S1 Fixed: 0.62"><span class="who">S1 Fixed</span><div class="bar-track"><div class="bar" style="--c:var(--s1);width:62%"></div></div><span class="val">0.62</span></div>
+      <div class="bar-row" title="S2 Recursive: 0.71"><span class="who">S2 Recursive</span><div class="bar-track"><div class="bar" style="--c:var(--s2);width:71%"></div></div><span class="val">0.71</span></div>
+      <div class="bar-row" title="S3 Heading-aware: 0.86"><span class="who">S3 Heading</span><div class="bar-track"><div class="bar" style="--c:var(--s3);width:86%"></div></div><span class="val">0.86</span></div>
+    </div>
+    <div class="chart">
+      <h4>Faithfulness</h4><div class="note">0 to 1 &middot; higher is better</div>
+      <div class="bar-row" title="S1 Fixed: 0.84"><span class="who">S1 Fixed</span><div class="bar-track"><div class="bar" style="--c:var(--s1);width:84%"></div></div><span class="val">0.84</span></div>
+      <div class="bar-row" title="S2 Recursive: 0.88"><span class="who">S2 Recursive</span><div class="bar-track"><div class="bar" style="--c:var(--s2);width:88%"></div></div><span class="val">0.88</span></div>
+      <div class="bar-row" title="S3 Heading-aware: 0.93"><span class="who">S3 Heading</span><div class="bar-track"><div class="bar" style="--c:var(--s3);width:93%"></div></div><span class="val">0.93</span></div>
+    </div>
+  </div>
+  <p class="caption">Figure 2. Results on the same 90 questions (Table 85.2). Error-rate bars are drawn on a 0&ndash;25% scale; score bars on a 0&ndash;1 scale.</p>
+
+  <h3>5.2 Relative reduction</h3>
+  <p>Formula: <code>relative reduction = (errors before &minus; errors after) &divide; errors before</code></p>
+  <table>
+    <tr><th>Error type</th><th class="n">S1 &rarr; S2</th><th class="n">S2 &rarr; S3</th><th class="n">S1 &rarr; S3</th></tr>
+    <tr><td>Missing step</td><td class="n">(19&minus;13)/19 = 31.6%</td><td class="n">(13&minus;5)/13 = 61.5%</td><td class="n"><b>(19&minus;5)/19 = 73.7%</b></td></tr>
+    <tr><td>Mixed SOP</td><td class="n">(11&minus;9)/11 = 18.2%</td><td class="n">(9&minus;2)/9 = 77.8%</td><td class="n"><b>(11&minus;2)/11 = 81.8%</b></td></tr>
+  </table>
+  <p>Moving from S1 to S3 removes about <b>three quarters</b> of missing-step answers and over <b>four fifths</b> of mixed-SOP answers.
+    S2 helps a little (it respects sentences) but still joins pieces of different sections and SOPs, so its gain on mixed-SOP errors is small.</p>
+
+  <span class="task-tag">Task 85.3 (b)</span>
+  <h3>5.3 Monthly input cost</h3>
+  <p>Formula: <code>monthly tokens = 15,000 &times; prompt tokens</code>; &nbsp;<code>cost = monthly tokens &divide; 1,000,000 &times; Rs. 30</code></p>
+  <table>
+    <tr><th>Strategy</th><th class="n">Prompt tokens</th><th class="n">Tokens / month</th><th class="n">Calculation</th><th class="n">Cost / month</th><th class="n">Cost / year</th></tr>
+    <tr><td>S1 Fixed</td><td class="n">1,500</td><td class="n">22,500,000</td><td class="n">22.50 &times; 30</td><td class="n"><b>Rs. 675.00</b></td><td class="n">Rs. 8,100</td></tr>
+    <tr><td>S2 Recursive</td><td class="n">1,350</td><td class="n">20,250,000</td><td class="n">20.25 &times; 30</td><td class="n"><b>Rs. 607.50</b></td><td class="n">Rs. 7,290</td></tr>
+    <tr class="best"><td>S3 Heading-aware</td><td class="n">2,050</td><td class="n">30,750,000</td><td class="n">30.75 &times; 30</td><td class="n"><b>Rs. 922.50</b></td><td class="n">Rs. 11,070</td></tr>
+  </table>
+
+  <div class="charts" style="grid-template-columns: 1fr;">
+    <div class="chart">
+      <h4>Monthly input cost (Rs.)</h4><div class="note">15,000 questions per month at Rs. 30 per million input tokens</div>
+      <div class="bar-row" title="S1 Fixed: Rs. 675.00"><span class="who">S1 Fixed</span><div class="bar-track"><div class="bar" style="--c:var(--s1);width:67.5%"></div></div><span class="val">675.00</span></div>
+      <div class="bar-row" title="S2 Recursive: Rs. 607.50"><span class="who">S2 Recursive</span><div class="bar-track"><div class="bar" style="--c:var(--s2);width:60.75%"></div></div><span class="val">607.50</span></div>
+      <div class="bar-row" title="S3 Heading-aware: Rs. 922.50"><span class="who">S3 Heading</span><div class="bar-track"><div class="bar" style="--c:var(--s3);width:92.25%"></div></div><span class="val">922.50</span></div>
+    </div>
+  </div>
+  <p class="caption">Figure 3. Bars drawn on a Rs. 0&ndash;1,000 scale.</p>
+
+  <h3>5.4 Is S3 worth the extra cost?</h3>
+  <table>
+    <tr><th>Comparison</th><th class="n">Extra cost / month</th><th class="n">Missing-step answers avoided / month</th><th class="n">Mixed-SOP answers avoided / month</th><th class="n">Cost per bad answer avoided</th></tr>
+    <tr><td>S3 vs S1</td><td class="n">Rs. 247.50 (+36.7%)</td><td class="n">(19&minus;5)/90 &times; 15,000 &asymp; 2,333</td><td class="n">(11&minus;2)/90 &times; 15,000 = 1,500</td><td class="n"><b>Rs. 0.065</b></td></tr>
+    <tr><td>S3 vs S2</td><td class="n">Rs. 315.00 (+51.9%)</td><td class="n">(13&minus;5)/90 &times; 15,000 &asymp; 1,333</td><td class="n">(9&minus;2)/90 &times; 15,000 &asymp; 1,167</td><td class="n"><b>Rs. 0.126</b></td></tr>
+  </table>
+  <div class="callout good">
+    <h4>Verdict: yes, clearly worth it</h4>
+    <p>For about <b>Rs. 250 a month</b> (less than one pair of safety gloves) the assistant gives roughly <b>3,800 fewer
+      unsafe answers every month</b>. One missed isolation step before kiln entry, or the wrong PPE near 800 &deg;C hot meal,
+      can cause a serious injury or a fatality, plus plant shutdown and legal consequences. The extra token cost is tiny
+      compared with that risk. The cost can also be trimmed later (e.g. dynamic k, prompt caching) without giving up the structure.</p>
+  </div>
+</section>
+
+<!-- ======================================================= 6. TASK 85.4 -->
+<section class="break-before">
+  <h2><span class="num">6</span>Task 85.4 &mdash; Why headings help, and their limits</h2>
+  <span class="task-tag">Task 85.4 (a)</span>
+  <h3>6.1 Why the SOP title and section path help retrieval</h3>
+  <p>Look at the PPE section of a kiln-entry SOP <i>without</i> a header:</p>
+  <pre class="code">Aluminised heat-resistant suit. Cooling vest worn under the suit.
+Full-face respirator with P3 filters. Safety helmet with neck flap. ...</pre>
+  <p>The words <b>&ldquo;kiln&rdquo;</b> and <b>&ldquo;entry&rdquo;</b> never appear. To the search system this chunk looks like the PPE list of
+    any of the 310 SOPs. For the question <i>&ldquo;What PPE is needed for kiln entry?&rdquo;</i>, it competes with dozens of other PPE lists and
+    with kiln chunks that are not about PPE. Now with the S3 header:</p>
+  <pre class="code">[SOP-014: Kiln Entry for Internal Inspection &gt; 3. PPE]
+Aluminised heat-resistant suit. Cooling vest worn under the suit. ...</pre>
+  <ul>
+    <li><b>Better matching.</b> The chunk now contains <i>both</i> parts of the question &mdash; &ldquo;Kiln Entry&rdquo; (which procedure) and &ldquo;PPE&rdquo; (which section) &mdash;
+      so its embedding is close to the question and it ranks first.</li>
+    <li><b>Correct attribution.</b> The LLM can see which SOP each list belongs to, so even if another SOP's PPE chunk is retrieved, it is clearly
+      labelled and will not be mixed in. This is why mixed-SOP answers fell from 11 to 2.</li>
+    <li><b>Citations.</b> The assistant can say &ldquo;Source: SOP-014, Section 3&rdquo;, which safety officers can verify.</li>
+  </ul>
+  <div class="callout"><p><b>Proved in our demo:</b> with S2 (no headers) the kiln PPE question failed &mdash; the PPE chunk was beaten by kiln
+    &ldquo;Steps&rdquo; chunks because the PPE text never says &ldquo;kiln entry&rdquo;. With S3 headers the same question was answered completely.</p></div>
+
+  <span class="task-tag">Task 85.4 (b)</span>
+  <h3>6.2 The problem with very long sections, and how it is handled</h3>
+  <p>Some sections are long &mdash; for example a &ldquo;Steps&rdquo; section with 25 sub-steps, or an Emergency Response with several scenarios. Keeping
+    such a section as one chunk causes problems:</p>
+  <ul>
+    <li><b>Blurred meaning.</b> One embedding must represent many different ideas, so the chunk matches no single question well.</li>
+    <li><b>Truncation.</b> Many embedding models accept only about 512 tokens; text beyond that is silently ignored, so later steps become unsearchable.</li>
+    <li><b>Wasted tokens and cost.</b> A 1,500-token section would fill the whole prompt for one question.</li>
+  </ul>
+  <p><b>How S3 handles it:</b> sections above 600 tokens are split <b>between sub-steps</b> (never inside a step), and <b>every part keeps the header</b>,
+    e.g. <code>[SOP-014 &gt; 4. Steps (part 1 of 2)]</code>. This keeps each part searchable and labelled.</p>
+  <div class="callout warn">
+    <h4>Remaining risk and extra safeguards</h4>
+    <ul>
+      <li>A &ldquo;list all steps&rdquo; question may retrieve part 1 but not part 2 &rarr; a missing step again. <b>Fix:</b> &ldquo;sibling expansion&rdquo; &mdash; when one part
+        of a section is retrieved, automatically add its other parts (parent-document retrieval).</li>
+      <li>Keep step numbers in the text and instruct the LLM to flag gaps (e.g. 4.5 followed by 4.9).</li>
+      <li>The opposite problem: very short sections (a 20-token &ldquo;Purpose&rdquo;) make weak chunks; these can be merged with the next section.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================= 7. TASK 85.5 -->
+<section>
+  <h2><span class="num">7</span>Task 85.5 &mdash; Fairness of the experiment</h2>
+  <span class="task-tag">Task 85.5 (a)</span>
+  <h3>7.1 Is the comparison fair?</h3>
+  <p><b>Partly.</b> The same 90 questions, embedding model and k were used, which is good. But k = 5 <i>chunks</i> does not mean the same amount
+    of <i>text</i>:</p>
+  <table>
+    <tr><th>Strategy</th><th class="n">Avg tokens / chunk</th><th class="n">5 &times; chunk size</th><th class="n">Reported prompt tokens</th><th class="n">Context vs S1</th></tr>
+    <tr><td>S1 Fixed</td><td class="n">300</td><td class="n">1,500</td><td class="n">1,500</td><td class="n">baseline</td></tr>
+    <tr><td>S2 Recursive</td><td class="n">270</td><td class="n">1,350</td><td class="n">1,350</td><td class="n">&minus;10.0%</td></tr>
+    <tr><td>S3 Heading-aware</td><td class="n">410</td><td class="n">2,050</td><td class="n">2,050</td><td class="n"><b>+36.7%</b></td></tr>
+  </table>
+  <ul>
+    <li><b>Unfair to S1/S2:</b> S3 gave the LLM 36.7% more text than S1 and 51.9% more than S2. More text means a higher chance that all steps are
+      present, so part of S3's gain may come simply from reading more, not from better boundaries.</li>
+    <li><b>Recall@5 is also biased by chunk size:</b> &ldquo;all needed chunks in the top 5&rdquo; is easier when one big S3 chunk holds a whole section
+      that S1 spreads over 2&ndash;3 chunks.</li>
+    <li><b>Small sample:</b> with 90 questions the error rates are uncertain. The 95% ranges (Wilson interval) for missing-step rates are
+      S1 14.0&ndash;30.6%, S2 8.6&ndash;23.2%, S3 2.4&ndash;12.4%. A Fisher exact test shows S1 vs S3 is a real difference (missing-step p = 0.004,
+      mixed-SOP p = 0.018), but S2 vs S3 is <b>not yet proven</b> (p = 0.080 and 0.057).</li>
+  </ul>
+  <p><b>Conclusion:</b> the direction of the result (S3 best) is believable because it is backed by the boundary audit, but the <i>size</i> of the gain is overstated
+    until context size is controlled.</p>
+
+  <span class="task-tag">Task 85.5 (b)</span>
+  <h3>7.2 Proposed token-matched comparison</h3>
+  <p>Instead of &ldquo;5 chunks each&rdquo;, give every strategy the <b>same token budget</b> and fill it with the best-ranked chunks until the budget is used.</p>
+  <table>
+    <tr><th>Token budget</th><th class="n">S1 (300 / chunk)</th><th class="n">S2 (270 / chunk)</th><th class="n">S3 (410 / chunk)</th></tr>
+    <tr><td>1,500 tokens (S1's current context)</td><td class="n">k = 5 (1,500)</td><td class="n">k = 5 (1,350)</td><td class="n">k = 3 (1,230)</td></tr>
+    <tr><td>2,050 tokens (S3's current context)</td><td class="n">k = 6 (1,800)</td><td class="n">k = 7 (1,890)</td><td class="n">k = 5 (2,050)</td></tr>
+  </table>
+  <ol>
+    <li>Run all three strategies at several budgets (1,000 / 1,500 / 2,000 / 2,500 tokens) and plot missing-step rate against tokens. The strategy whose
+      curve is lowest at every budget truly wins.</li>
+    <li>Add an <b>ablation</b> to find out <i>why</i> S3 wins: S1 per-file + headers, and S2 per-file + headers. If these close the gap, the gain comes from
+      the headers and document boundaries.</li>
+    <li>Use a larger question set (about 300) and a paired test (McNemar) on the same questions, so a 5-point difference can be detected.</li>
+  </ol>
+  <p>Our Python demo already implements this rule (<code>search_within_token_budget</code>); in the demo, S3 still wins at an equal 180-token budget.</p>
+
+  <h3>7.3 One more test before final adoption</h3>
+  <div class="callout">
+    <h4>Expert-graded pilot on fresh, real questions</h4>
+    <p>Collect about 200 <b>new</b> questions written by shift supervisors and operators (not the 90 used for tuning), including paraphrases
+      (&ldquo;what do I wear to go inside the kiln?&rdquo;), multi-section questions and questions about recently updated SOPs. Have a
+      safety officer grade every answer <b>step by step</b> against the SOP. Adopt S3 only if critical-step omissions and wrong PPE are close to zero,
+      and keep a human sign-off for permit-related answers. Run the assistant in &ldquo;shadow mode&rdquo; for two weeks before workers rely on it.</p>
+  </div>
+</section>
+
+<!-- ======================================================= 8. RECOMMENDATION -->
+<section>
+  <h2><span class="num">8</span>Final recommendation</h2>
+  <table>
+    <tr><th>Criterion</th><th>S1 Fixed</th><th>S2 Recursive</th><th>S3 Heading-aware</th></tr>
+    <tr><td>Respects sentences</td><td>No (24% broken)</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Respects sections / SOPs</td><td>No</td><td>Partly</td><td>Yes, plus labels</td></tr>
+    <tr><td>Missing-step rate</td><td>21.1%</td><td>14.4%</td><td><b>5.6%</b></td></tr>
+    <tr><td>Mixed-SOP rate</td><td>12.2%</td><td>10.0%</td><td><b>2.2%</b></td></tr>
+    <tr><td>Recall@5 / Faithfulness</td><td>0.62 / 0.84</td><td>0.71 / 0.88</td><td><b>0.86 / 0.93</b></td></tr>
+    <tr><td>Monthly input cost</td><td>Rs. 675.00</td><td><b>Rs. 607.50</b></td><td>Rs. 922.50</td></tr>
+    <tr><td>Verdict</td><td>Reject</td><td>Fallback only</td><td><b>Adopt</b></td></tr>
+  </table>
+
+  <div class="callout good">
+    <h4>Adopt S3 Heading-aware chunking, with four improvements</h4>
+    <ol>
+      <li><b>Sibling expansion</b> for sections split into parts, so &ldquo;all steps&rdquo; questions always get the full procedure.</li>
+      <li><b>SOP-ID metadata filter</b>: when a question names a procedure, search only that SOP's chunks.</li>
+      <li><b>Answer rules</b>: list steps with their numbers, cite SOP and section, and say &ldquo;not found&rdquo; rather than guess.</li>
+      <li><b>Re-index on every SOP revision</b> and keep a version number in each header.</li>
+    </ol>
+  </div>
+  <p><b>Follow-up experiment:</b> the token-matched re-run with ablation (Section 7.2) plus the expert-graded pilot (Section 7.3). If S3 still leads
+    at equal budgets and the pilot shows near-zero critical omissions, roll it out plant-wide.</p>
+</section>
+
+<!-- ======================================================= 9. DEMO -->
+<section class="break-before">
+  <h2><span class="num">9</span>The working Python demo</h2>
+  <p class="section-lead">To check the theory on real text, the repository contains a small, complete version of the experiment written in plain Python
+    (standard library only, no API key, no internet).</p>
+  <h3>9.1 What the demo does</h3>
+  <ol>
+    <li>Loads 4 invented cement-plant SOPs (Kiln Entry, Preheater Cyclone Blockage, Clinker Conveyor Work at Height, Raw Mill Bag Filter).</li>
+    <li>Chunks them with S1, S2 and S3. Sizes are scaled down about 5&times; because the SOPs are short (300 &rarr; 60, 50 &rarr; 10, 600 &rarr; 120), keeping the same ratios.</li>
+    <li>Audits every chunk for the three boundary defects of Table 85.3.</li>
+    <li>Asks 8 test questions with a keyword search engine (BM25, standing in for the embedding model) and checks whether every required step / PPE item from the <i>correct</i> SOP reached the LLM&rsquo;s context.</li>
+    <li>Repeats the test with an equal token budget (Task 85.5).</li>
+  </ol>
+
+  <h3>9.2 Demo results</h3>
+  <table>
+    <tr><th>Strategy</th><th class="n">Chunks</th><th class="n">Starts mid-sentence</th><th class="n">Two sections</th><th class="n">Two SOPs</th></tr>
+    <tr><td>S1 Fixed</td><td class="n">15</td><td class="n">11 (73%)</td><td class="n">12 (80%)</td><td class="n">3 (20%)</td></tr>
+    <tr><td>S2 Recursive</td><td class="n">18</td><td class="n">0 (0%)</td><td class="n">15 (83%)</td><td class="n">3 (17%)</td></tr>
+    <tr class="best"><td>S3 Heading-aware</td><td class="n">21</td><td class="n">0 (0%)</td><td class="n">0 (0%)</td><td class="n">0 (0%)</td></tr>
+  </table>
+  <p class="caption">Demo boundary audit. Percentages are high because the demo SOPs are short compared with the chunk size.</p>
+
+  <table>
+    <tr><th>Strategy</th><th class="n">Complete context (k = 3)</th><th class="n">Blended-SOP chunk retrieved</th><th class="n">Complete context (equal 180-token budget)</th></tr>
+    <tr><td>S1 Fixed</td><td class="n">6 / 8</td><td class="n">6 / 8</td><td class="n">6 / 8</td></tr>
+    <tr><td>S2 Recursive</td><td class="n">4 / 8</td><td class="n">5 / 8</td><td class="n">4 / 8</td></tr>
+    <tr class="best"><td>S3 Heading-aware</td><td class="n">8 / 8</td><td class="n">0 / 8</td><td class="n">8 / 8</td></tr>
+  </table>
+
+  <h4>A real &ldquo;missing step&rdquo; produced by S1</h4>
+  <p>The fixed cutter ended a chunk in the middle of step 4.1 of the kiln SOP:</p>
+  <pre class="code">... end of chunk 2:  "4. Steps 4.1 Stop the kiln and let the shell cool until the inside temperature reads"
+    start of chunk 3:  "below 60 degrees Celsius. 4.2 Isolate the main drive and the auxiliary drive, ..."</pre>
+  <p>For &ldquo;What are all the steps for kiln entry?&rdquo; the S1 context missed steps <b>4.2 (padlock and danger tag), 4.3 (burner fuel valve)
+    and 4.4 (atmosphere test)</b> &mdash; three of the most safety-critical steps. S3 kept the steps in two labelled parts split between 4.5 and 4.6 and returned both.</p>
+  <p><b>Honest note:</b> in this tiny demo S2 scored below S1, unlike the case study. With only 8 questions and keyword search, one or two questions change
+    the ranking; the demo is meant to show the <i>mechanisms</i>, not to replace the 90-question evaluation.</p>
+</section>
+
+<!-- ======================================================= APPENDIX A -->
+<section class="break-before">
+  <h2><span class="num">A</span>Repository and how to run</h2>
+  <div class="tree">ajanta-chunking-case-study/
+├── README.md                          <span class="c"># start here</span>
+├── run_all.py                         <span class="c"># runs step 1 and step 2 in order</span>
+├── step1_case_study_calculations.py   <span class="c"># Tasks 85.2, 85.3, 85.5 maths</span>
+├── step2_chunking_demo.py             <span class="c"># working demo of S1, S2, S3</span>
+├── chunking_lab/                      <span class="c"># small helper library</span>
+│   ├── settings.py                    <span class="c"># every number in one place</span>
+│   ├── case_study_data.py             <span class="c"># Tables 85.1 to 85.3, copied exactly</span>
+│   ├── corpus_loader.py               <span class="c"># reads SOPs into labelled words</span>
+│   ├── chunk_model.py                 <span class="c"># what a "chunk" is</span>
+│   ├── fixed_chunker.py               <span class="c"># S1</span>
+│   ├── recursive_chunker.py           <span class="c"># S2</span>
+│   ├── heading_aware_chunker.py       <span class="c"># S3</span>
+│   ├── boundary_auditor.py            <span class="c"># checks the 3 defects</span>
+│   ├── keyword_search.py              <span class="c"># BM25 search (top-k and token budget)</span>
+│   ├── statistics_helpers.py          <span class="c"># Wilson interval, Fisher test</span>
+│   └── table_printer.py               <span class="c"># prints neat tables</span>
+├── data/
+│   ├── sample_sops/                   <span class="c"># 4 invented SOP files</span>
+│   └── demo_questions.py              <span class="c"># 8 test questions + required phrases</span>
+├── outputs/                           <span class="c"># all results are written here</span>
+└── report/                            <span class="c"># this report (HTML + PDF)</span></div>
+  <h4>Run it</h4>
+  <pre class="code">python run_all.py</pre>
+  <p>Python 3.10 or newer is enough &mdash; nothing to install. Results appear on screen and in <code>outputs/</code>
+    (<code>step1_case_study_results.md</code>, <code>step2_demo_results.md</code>, and <code>chunks_*.txt</code> showing every chunk).</p>
+
+  <!-- ======================================================= APPENDIX B -->
+  <h2><span class="num">B</span>Glossary</h2>
+  <table>
+    <tr><td style="width:24%"><b>SOP</b></td><td>Standard Operating Procedure &mdash; the plant's written safety instructions.</td></tr>
+    <tr><td><b>PPE</b></td><td>Personal Protective Equipment &mdash; helmet, gloves, respirator, harness, heat suit, etc.</td></tr>
+    <tr><td><b>Embedding</b></td><td>A list of numbers representing the meaning of a text; similar meanings give nearby numbers.</td></tr>
+    <tr><td><b>Overlap</b></td><td>Text repeated at the start of the next chunk so facts on a border are not lost.</td></tr>
+    <tr><td><b>Hallucination</b></td><td>When an LLM states something that is not in its sources.</td></tr>
+    <tr><td><b>BM25</b></td><td>A classic keyword-ranking formula; used in the demo instead of an embedding model.</td></tr>
+    <tr><td><b>Ablation</b></td><td>Removing or adding one feature at a time to see which one causes the improvement.</td></tr>
+    <tr><td><b>p-value</b></td><td>Chance of seeing a difference this big by luck alone; below 0.05 is usually called significant.</td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= APPENDIX C -->
+<section class="break-before">
+  <h2><span class="num">C</span>Viva questions and answers</h2>
+  <dl class="qa">
+    <dt>1. What is chunking and why is it needed?</dt>
+    <dd>Splitting documents into small pieces so the search can find just the relevant part and the prompt stays within the LLM's size and cost limits.</dd>
+    <dt>2. Why does fixed chunking hurt structured documents?</dt>
+    <dd>It ignores structure, so it cuts sentences, step lists, sections and even SOP boundaries, creating chunks with unclear meaning.</dd>
+    <dt>3. What does overlap fix and what does it not fix?</dt>
+    <dd>It protects facts that sit right on a border. It does not stop a chunk from mixing two sections or two SOPs.</dd>
+    <dt>4. Why did mixed-SOP errors fall so much with S3?</dt>
+    <dd>S3 never crosses an SOP boundary and labels each chunk with its SOP title, so the LLM always knows which procedure a list belongs to.</dd>
+    <dt>5. S3 costs more. How would you reduce cost?</dt>
+    <dd>Use a token budget instead of a fixed k, drop very low-scoring chunks, shorten headers to SOP ID + section number, or use prompt caching.</dd>
+    <dt>6. Why is k = 5 for all strategies not fully fair?</dt>
+    <dd>Chunks have different sizes, so S3 gave the LLM 2,050 tokens versus 1,500 for S1. A fair test fixes the token budget instead.</dd>
+    <dt>7. What does Recall@5 measure here?</dt>
+    <dd>The share of questions for which every chunk needed for a complete answer appeared in the top 5 results.</dd>
+    <dt>8. What is the risk with long sections in S3?</dt>
+    <dd>Splitting them can again separate steps across parts; fix this with sibling (parent-document) expansion.</dd>
+    <dt>9. Are the results statistically reliable?</dt>
+    <dd>S1 vs S3 yes (p &lt; 0.05). S2 vs S3 not yet: 90 questions are too few, so a larger, paired evaluation is needed.</dd>
+    <dt>10. What would you check before deployment?</dt>
+    <dd>An expert-graded pilot on new real questions, step-by-step checking, and a shadow period with human sign-off for permit tasks.</dd>
+  </dl>
+  <footer class="end">Fauzan Baig &middot; Roll No. 150096724092 &middot; B.Tech CSE Semester 5 &middot; Cohort: Elon Musk &middot;
+    LLMs, RAG &amp; Agentic AI &mdash; Case Study 65 (Tasks 85.1&ndash;85.5). Sample SOPs in the demo are invented for teaching purposes.</footer>
+</section>
+
+</div>
+</body>
+</html>

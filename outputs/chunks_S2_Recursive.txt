@@ -1,0 +1,153 @@
+===== S2 Recursive | chunk 1 | 59 tokens | SOPs inside: 1 =====
+SOP-014: Kiln Entry for Internal Inspection
+1. Purpose
+This procedure explains how to enter the rotary kiln safely for refractory inspection after shutdown.
+2. Hazards
+Hot refractory bricks can stay above 60 degrees Celsius for many hours.
+Falling coating and loose bricks can strike a worker inside the shell.
+Carbon monoxide can collect inside the kiln and the cooler.
+
+===== S2 Recursive | chunk 2 | 57 tokens | SOPs inside: 1 =====
+Carbon monoxide can collect inside the kiln and the cooler.
+The kiln can rotate if the main drive is not isolated.
+3. PPE
+Aluminised heat-resistant suit.
+Cooling vest worn under the suit.
+Full-face respirator with P3 filters.
+Safety helmet with neck flap.
+Heat-resistant gloves and safety boots.
+Personal carbon monoxide monitor clipped at chest level.
+4. Steps
+
+===== S2 Recursive | chunk 3 | 45 tokens | SOPs inside: 1 =====
+Personal carbon monoxide monitor clipped at chest level.
+4. Steps
+4.1 Stop the kiln and let the shell cool until the inside temperature reads below 60 degrees Celsius.
+4.2 Isolate the main drive and the auxiliary drive, then apply your personal padlock and danger tag.
+
+===== S2 Recursive | chunk 4 | 56 tokens | SOPs inside: 1 =====
+4.3 Close the burner fuel valve and isolate the ID fan so no hot gas is drawn through the kiln.
+4.4 Test the kiln atmosphere for oxygen and carbon monoxide at the inlet and the outlet.
+4.5 Issue the confined space entry permit and post a trained attendant at the kiln door for the whole job.
+
+===== S2 Recursive | chunk 5 | 49 tokens | SOPs inside: 1 =====
+4.6 Remove loose coating from the entry point with a long scraper before anyone steps inside.
+4.7 Enter with the PPE listed in section 3 and keep continuous radio contact with the attendant.
+5. Emergency Response
+If a worker collapses inside the kiln, the attendant must not enter alone.
+
+===== S2 Recursive | chunk 6 | 59 tokens | SOPs inside: 2 =====
+Raise the alarm on channel 1 and call the rescue team with breathing apparatus.
+Keep the ID fan isolated and give first aid for heat stress once the worker is outside.
+SOP-027: Clearing a Blocked Preheater Cyclone
+1. Purpose
+This procedure explains how to clear a material blockage in a preheater cyclone without injury from hot meal.
+2. Hazards
+
+===== S2 Recursive | chunk 7 | 60 tokens | SOPs inside: 1 =====
+2. Hazards
+Hot raw meal above 800 degrees Celsius can flush out suddenly like a liquid.
+Poke holes and air-lance doors can blow back hot gas.
+Work platforms near the cyclone can become slippery with spilled meal.
+3. PPE
+Fire-retardant coverall.
+Face shield with chin guard over safety goggles.
+Long gauntlet gloves.
+High-temperature leather apron.
+Safety helmet and safety boots.
+
+===== S2 Recursive | chunk 8 | 51 tokens | SOPs inside: 1 =====
+High-temperature leather apron.
+Safety helmet and safety boots.
+4. Steps
+4.1 Inform the central control room and reduce the kiln feed.
+4.2 Barricade the area below the cyclone and clear all people from the flush zone.
+4.3 Open the poke hole only from the side, never standing in front of it.
+
+===== S2 Recursive | chunk 9 | 50 tokens | SOPs inside: 1 =====
+4.4 Insert the air-lance and clear the blockage in short bursts.
+4.5 Watch the cyclone draft pressure until it returns to normal.
+4.6 Close the poke hole and check the door seal.
+4.7 Record the blockage, its cause and the time taken in the shift log book.
+5. Emergency Response
+
+===== S2 Recursive | chunk 10 | 52 tokens | SOPs inside: 2 =====
+5. Emergency Response
+If hot meal flushes out, move upwind and away from the flush path at once.
+Use the safety shower for any burn and cool the skin for at least 20 minutes.
+Report the flush to the shift in-charge immediately.
+SOP-033: Working at Height on the Clinker Conveyor
+1. Purpose
+
+===== S2 Recursive | chunk 11 | 58 tokens | SOPs inside: 1 =====
+SOP-033: Working at Height on the Clinker Conveyor
+1. Purpose
+This procedure covers maintenance work more than 1.8 metres above ground on the clinker deep pan conveyor gallery.
+2. Hazards
+Falls from the gallery or from ladders.
+Moving conveyor pans can trap hands and clothing.
+Hot clinker dust reduces visibility and burns the eyes.
+3. PPE
+Full-body harness.
+
+===== S2 Recursive | chunk 12 | 51 tokens | SOPs inside: 1 =====
+3. PPE
+Full-body harness.
+Double lanyard with shock absorber.
+Safety helmet with chin strap.
+Anti-slip safety boots.
+High-visibility vest and dust goggles.
+4. Steps
+4.1 Obtain the work at height permit and the electrical isolation permit.
+4.2 Stop the conveyor, isolate it at the motor control centre and apply your padlock.
+
+===== S2 Recursive | chunk 13 | 50 tokens | SOPs inside: 1 =====
+4.3 Inspect the harness, lanyard and anchor point before use.
+4.4 Clip the double lanyard to an approved anchor point before leaving the walkway.
+4.5 Keep 100 percent tie-off by moving one hook at a time.
+4.6 Lower tools in a tool bag on a rope, never throw them down.
+
+===== S2 Recursive | chunk 14 | 52 tokens | SOPs inside: 2 =====
+4.7 Remove your padlock only after all people are clear of the conveyor.
+5. Emergency Response
+If a worker is suspended in a harness, start rescue within 10 minutes to prevent suspension trauma.
+Use the rescue kit kept at the gallery stair landing.
+SOP-041: Raw Mill Bag Filter Bag Replacement
+1. Purpose
+
+===== S2 Recursive | chunk 15 | 60 tokens | SOPs inside: 1 =====
+SOP-041: Raw Mill Bag Filter Bag Replacement
+1. Purpose
+This procedure explains how to replace damaged filter bags in the raw mill bag house.
+2. Hazards
+Fine raw meal dust can be inhaled.
+Compressed air for bag cleaning can release suddenly.
+The bag house roof hatch is a fall hazard.
+3. PPE
+Half-mask dust respirator with P2 filters.
+Dust goggles.
+
+===== S2 Recursive | chunk 16 | 56 tokens | SOPs inside: 1 =====
+3. PPE
+Half-mask dust respirator with P2 filters.
+Dust goggles.
+Nitrile gloves.
+Disposable coverall.
+Safety helmet and safety boots.
+4. Steps
+4.1 Stop the raw mill fan and isolate the compartment damper.
+4.2 Isolate the compressed air supply and bleed the pulse header to zero pressure.
+4.3 Open the roof hatch and fix the guard rail.
+
+===== S2 Recursive | chunk 17 | 53 tokens | SOPs inside: 1 =====
+4.3 Open the roof hatch and fix the guard rail.
+4.4 Pull out the damaged bag and cage together.
+4.5 Fit the new bag and cage and check the snap band seal.
+4.6 Close the hatch and restore the compressed air supply.
+4.7 Check the differential pressure gauge after restart.
+5. Emergency Response
+
+===== S2 Recursive | chunk 18 | 29 tokens | SOPs inside: 1 =====
+5. Emergency Response
+If dust enters the eyes, rinse at the eye wash station for 15 minutes.
+Report any bag house fire to the central control room at once.
