@@ -43,6 +43,8 @@ from *how the text was cut*. We compare three ways of cutting:
 
 It explains every task in plain words, with all calculations, charts, a recommendation, a glossary and viva questions.
 
+🎤 **Presenting?** Use the 14-slide [Presentation](report/Presentation.pdf).
+
 🎓 **New to LLMs? Start with the 4-page visual [Learning Guide](report/Learning_Guide.pdf)** (key terms, pictures, viva questions).
 
 ## 3. How to run the code
@@ -135,6 +137,7 @@ ajanta-chunking-case-study/
     ├── Case_Study_Report.pdf          ← the final report
     ├── Case_Study_Report.html         ← same report, opens in any browser
     ├── Learning_Guide.pdf / .html     ← short visual guide + viva questions
+    ├── Presentation.pdf / .html       ← 14-slide deck for the class presentation
     └── make_pdf.js                    ← optional: rebuild the PDF from the HTML
 ```
 

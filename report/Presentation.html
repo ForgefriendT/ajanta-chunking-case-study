@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presentation - Chunking Strategies - Fauzan Baig</title>
+<style>
+  :root { --ink:#1d1f23; --ink2:#555b66; --ink3:#8a909a; --rule:#e3e5e9; --tint:#f5f6f8;
+          --blue:#1757ac; --blue-t:#eaf2fc; --green:#0b7a3b; --green-t:#e8f6ee; --amber:#9a5b00; --amber-t:#fff5e0; --red:#b3261e; --red-t:#fdecea;
+          --s1:#257de0; --s2:#f47230; --s3:#00b894; }
+  * { box-sizing:border-box; }
+  html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { margin:0; font-family:"Segoe UI","Inter",Arial,sans-serif; color:var(--ink); background:#d9dce1; }
+  .slide { width:1280px; height:720px; background:#fff; position:relative; overflow:hidden; padding:54px 70px 40px;
+           margin:0 auto 24px; break-after:page; display:flex; flex-direction:column; }
+  .slide:last-child { break-after:auto; }
+  .kicker { font-size:15px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); }
+  h1 { font-size:46px; line-height:1.12; margin:10px 0 0; letter-spacing:-.01em; }
+  h2 { font-size:36px; line-height:1.15; margin:8px 0 26px; letter-spacing:-.01em; }
+  p, li { font-size:21px; line-height:1.45; }
+  .muted { color:var(--ink2); }
+  .foot { position:absolute; left:70px; right:70px; bottom:20px; display:flex; justify-content:space-between; font-size:13px; color:var(--ink3); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; }
+  .box { border:1px solid var(--rule); border-radius:14px; padding:20px 22px; }
+  .box h3 { margin:0 0 8px; font-size:23px; }
+  .box p { margin:0; font-size:18.5px; }
+  .warn { background:var(--amber-t); border:none; } .warn h3 { color:var(--amber); }
+  .info { background:var(--blue-t); border:none; } .info h3 { color:var(--blue); }
+  .good { background:var(--green-t); border:none; } .good h3 { color:var(--green); }
+  .bad { background:var(--red-t); border:none; } .bad h3 { color:var(--red); }
+  .big { font-size:54px; font-weight:800; line-height:1; }
+  .stat { text-align:center; } .stat .lbl { font-size:17px; color:var(--ink2); margin-top:8px; }
+  .quote { font-size:34px; font-weight:600; background:var(--tint); border-radius:16px; padding:24px 30px; margin:6px 0 24px; }
+  .flow { display:flex; align-items:stretch; }
+  .flow .st { flex:1; border:1px solid var(--rule); border-radius:14px; padding:18px 12px; text-align:center; font-size:18px; }
+  .flow .st .ic { font-size:42px; margin-bottom:6px; }
+  .flow .st.hl { border:3px solid var(--blue); background:var(--blue-t); }
+  .flow .ar { align-self:center; font-size:28px; color:var(--ink3); padding:0 8px; }
+  .strat { border-radius:14px; border:1px solid var(--rule); border-top:8px solid var(--c); padding:18px 20px; }
+  .strat .nm { font-size:24px; font-weight:800; }
+  .strat .lk { font-size:17px; color:var(--ink2); margin:6px 0 12px; min-height:50px; }
+  .ribbon { font-family:Consolas,Menlo,monospace; font-size:14.5px; background:var(--tint); border-radius:8px; padding:10px; line-height:1.45; }
+  .cut { color:var(--red); font-weight:800; }
+  .yes { color:var(--green); font-size:17px; margin:10px 0 0; } .no { color:var(--red); font-size:17px; margin:4px 0 0; }
+  .chunk { border-radius:12px; border:1px solid var(--rule); padding:12px 16px; font-size:16.5px; line-height:1.5; }
+  .chunk .t { font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3); }
+  .cutline { text-align:center; color:var(--red); font-weight:800; font-size:16px; margin:6px 0; letter-spacing:.06em; }
+  table { width:100%; border-collapse:collapse; font-size:19px; }
+  th { text-align:left; color:var(--ink2); font-size:16px; border-bottom:2px solid var(--ink3); padding:9px 12px; }
+  td { border-bottom:1px solid var(--rule); padding:10px 12px; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.best td { background:var(--green-t); font-weight:700; }
+  .bars .row { display:grid; grid-template-columns:170px 1fr 80px; align-items:center; gap:12px; margin:9px 0; font-size:17px; }
+  .bars .track { height:28px; border-left:2px solid var(--ink3); }
+  .bars .bar { height:100%; background:var(--c); border-radius:0 6px 6px 0; }
+  .bars .v { font-weight:700; font-variant-numeric:tabular-nums; }
+  .legend { display:flex; gap:22px; font-size:16px; color:var(--ink2); margin-bottom:6px; }
+  .legend span::before { content:""; display:inline-block; width:14px; height:14px; border-radius:3px; background:var(--c); margin-right:7px; vertical-align:-2px; }
+  code { font-family:Consolas,Menlo,monospace; background:var(--tint); padding:2px 7px; border-radius:5px; font-size:.9em; }
+  .pill { display:inline-block; font-size:15px; font-weight:700; color:var(--blue); background:var(--blue-t); border-radius:999px; padding:4px 14px; margin-right:8px; }
+  .title-slide { background:linear-gradient(135deg,#0e3d7e 0%,#1757ac 60%,#257de0 100%); color:#fff; justify-content:center; }
+  .title-slide .kicker { color:#cce3fd; }
+  .title-slide h1 { font-size:58px; color:#fff; }
+  .title-slide .sub { font-size:24px; color:#dbe9fb; margin-top:16px; max-width:900px; }
+  .title-slide .who { margin-top:56px; display:grid; grid-template-columns:170px 1fr; row-gap:8px; font-size:21px; }
+  .title-slide .who .l { color:#9dc8f7; font-size:16px; text-transform:uppercase; letter-spacing:.08em; padding-top:4px; }
+  .title-slide .who .v { font-weight:700; }
+  .center { text-align:center; }
+  @page { size:1280px 720px; margin:0; }
+  @media print { body { background:#fff; } .slide { margin:0; } }
+</style>
+</head>
+<body>
+
+<!-- 1. TITLE -->
+<section class="slide title-slide">
+  <div class="kicker">LLMs, RAG &amp; Agentic AI · Case Study 65 · Tasks 85.1–85.5</div>
+  <h1>Comparing Chunking Strategies<br>on Cement Plant Safety Procedures</h1>
+  <div class="sub">Fixed vs Recursive vs Heading-Aware chunking for the RAG safety assistant of Ajanta Cement Works</div>
+  <div class="who">
+    <div class="l">Name</div><div class="v">Fauzan Baig</div>
+    <div class="l">Roll No.</div><div class="v">150096724092</div>
+    <div class="l">Programme</div><div class="v">B.Tech CSE · Semester 5</div>
+    <div class="l">Cohort</div><div class="v">Elon Musk</div>
+  </div>
+</section>
+
+<!-- 2. PROBLEM -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>A safety chatbot that sometimes gets safety wrong</h2>
+  <div class="quote">👷 “What PPE do I need for kiln entry?”</div>
+  <div class="grid2">
+    <div class="box bad"><h3>❌ Leaves out a step</h3><p>The answer skips an instruction, e.g. “lock the main drive” before entering the kiln.</p></div>
+    <div class="box bad"><h3>❌ Mixes two SOPs</h3><p>It lists safety gear from a <i>different</i> job next to the kiln job.</p></div>
+  </div>
+  <p class="muted" style="margin-top:26px;">310 SOPs · sections: Hazards, PPE, Steps, Emergency Response · tested on the same 90 questions, same embedding model, k = 5</p>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>2</span></div>
+</section>
+
+<!-- 3. RAG -->
+<section class="slide">
+  <div class="kicker">Background</div>
+  <h2>How the chatbot works: RAG (an open-book exam)</h2>
+  <div class="flow">
+    <div class="st"><div class="ic">📄</div><b>310 SOP files</b></div><div class="ar">➜</div>
+    <div class="st hl"><div class="ic">✂️</div><b>Cut into chunks</b><br><span class="muted">what we compare</span></div><div class="ar">➜</div>
+    <div class="st"><div class="ic">🔢</div><b>Embedding</b><br><span class="muted">text → numbers</span></div><div class="ar">➜</div>
+    <div class="st"><div class="ic">🔍</div><b>Find top 5</b><br><span class="muted">k = 5 chunks</span></div><div class="ar">➜</div>
+    <div class="st"><div class="ic">🤖</div><b>LLM answers</b><br><span class="muted">only from those 5</span></div>
+  </div>
+  <div class="box info" style="margin-top:40px;"><h3>💡 The key idea</h3>
+    <p style="font-size:22px;">The LLM can only use what is inside the 5 chunks. If step 5 is in a chunk that wasn't found, the answer <b>will</b> miss step 5.
+    <br>So <b>where we cut</b> decides what the LLM can see.</p></div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>3</span></div>
+</section>
+
+<!-- 4. STRATEGIES -->
+<section class="slide">
+  <div class="kicker">Task 85.1 (a)</div>
+  <h2>Three ways to cut the manuals</h2>
+  <div class="grid3">
+    <div class="strat" style="--c:var(--s1)"><div class="nm">S1 · Fixed</div>
+      <div class="lk">✂️ Cut a ribbon every 300 tokens, whatever is written there. All files joined.</div>
+      <div class="ribbon">…4.3 Close the fuel valve. 4.4 Test the <span class="cut">│CUT│</span> air for gas. 4.5 Issue…</div>
+      <p class="no">✗ breaks sentences, steps, even SOPs</p>
+      <p class="muted" style="font-size:16px;margin:10px 0 0;">9,800 chunks · 300 tokens</p></div>
+    <div class="strat" style="--c:var(--s2)"><div class="nm">S2 · Recursive</div>
+      <div class="lk">📰 Cut at paragraphs, then sentences. Max 300 tokens, 50 repeated (overlap).</div>
+      <div class="ribbon">…4.4 Test the air for gas. <span class="cut">│CUT│</span> 4.4 Test the air for gas. 4.5…</div>
+      <p class="yes">✓ never breaks a sentence</p><p class="no">✗ still glues sections / SOPs</p>
+      <p class="muted" style="font-size:16px;margin:10px 0 0;">11,900 chunks · 270 tokens</p></div>
+    <div class="strat" style="--c:var(--s3)"><div class="nm">S3 · Heading-aware ⭐</div>
+      <div class="lk">📖 One chunk per numbered section, labelled with SOP title + section.</div>
+      <div class="ribbon">[SOP-014 Kiln Entry &gt; 4. Steps]<br>4.1 … 4.7 (complete)</div>
+      <p class="yes">✓ whole sections, always labelled</p><p class="no">✗ bigger chunks, costs more</p>
+      <p class="muted" style="font-size:16px;margin:10px 0 0;">7,400 chunks · 410 tokens</p></div>
+  </div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>4</span></div>
+</section>
+
+<!-- 5. 7-STEP EXAMPLE -->
+<section class="slide">
+  <div class="kicker">Task 85.1 (a) · invented example</div>
+  <h2>How a fixed cut splits a 7-step procedure</h2>
+  <div class="grid2" style="grid-template-columns:1.05fr 1fr;">
+    <div>
+      <div class="chunk" style="border-left:7px solid var(--s1);"><div class="t">Chunk 41 · tokens 1–300</div>
+        SOP-099: Ball Mill Liner Replacement … <b>4. Steps</b><br>
+        4.1 Stop the mill, lock the inching drive<br>4.2 Isolate motor, padlock + tag<br>4.3 Ventilate 30 minutes<br>4.4 Remove the manhole cover</div>
+      <div class="cutline">✂ FIXED CUT AT TOKEN 300</div>
+      <div class="chunk" style="border-left:7px solid #9dc8f7;background:#fafbfc;"><div class="t">Chunk 42 · tokens 301–600</div>
+        4.5 Unbolt worn liners, top row first<br>4.6 Lift new liners with the liner handler<br>4.7 Torque bolts, re-check after 8 h</div>
+    </div>
+    <div>
+      <p style="margin-top:0;"><b>Question:</b> “Steps for ball mill liner replacement?”</p>
+      <p>✅ Chunk 41 has the SOP name, so it is <b>found</b>.</p>
+      <p>❌ Chunk 42 has <b>no SOP name</b>, so it is <b>not found</b>.</p>
+      <div class="box bad" style="margin-top:14px;"><h3>Result: answer stops at step 4</h3><p>The heavy-lifting steps 4.5–4.7 are missing. This is the “missing step” error.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>5</span></div>
+</section>
+
+<!-- 6. TWO SOPS -->
+<section class="slide">
+  <div class="kicker">Task 85.1 (b)</div>
+  <h2>Why S1 can put two SOPs in one chunk</h2>
+  <div class="ribbon" style="font-size:19px;padding:18px 22px;">
+    …SOP-014 · 5. Emergency: <i>give first aid for heat stress.</i> &nbsp;<span class="cut">│ file ends │</span>&nbsp; SOP-015 · Title · 3. PPE: <i>face shield, gauntlet gloves…</i>
+    <div style="margin-top:12px;color:var(--s1);font-weight:700;">└──────────── one 300-token chunk ────────────┘</div>
+  </div>
+  <div class="grid2" style="margin-top:30px;">
+    <div class="box warn"><h3>Cause</h3><p>All 310 files are <b>joined into one long text</b>. The cutter doesn't know where a file ends, so one chunk holds the end of one SOP and the start of the next. The LLM sees two PPE lists with no label.</p></div>
+    <div class="box good"><h3>Simple fix</h3><p><b>Chunk each SOP file separately</b>, restarting the cutter at every file, and store the SOP ID as metadata on each chunk.</p></div>
+  </div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>6</span></div>
+</section>
+
+<!-- 7. DEFECTS -->
+<section class="slide">
+  <div class="kicker">Task 85.2</div>
+  <h2>Boundary defects in the 9,800 S1 chunks</h2>
+  <div class="grid3">
+    <div class="box stat"><div class="big" style="color:var(--s1)">23.98%</div><div class="lbl">start mid-sentence<br><b>2,350 ÷ 9,800</b></div></div>
+    <div class="box stat"><div class="big" style="color:var(--s1)">20.00%</div><div class="lbl">contain two sections<br><b>1,960 ÷ 9,800</b></div></div>
+    <div class="box stat"><div class="big" style="color:var(--s1)">4.18%</div><div class="lbl">contain two SOPs<br><b>410 ÷ 9,800</b></div></div>
+  </div>
+  <table style="margin-top:28px;">
+    <tr><th>Defect</th><th class="n">Chance at least 1 of 5 retrieved chunks has it<br><span style="font-weight:400">1 − (1 − p)<sup>5</sup></span></th><th>Leads to</th></tr>
+    <tr><td>Mid-sentence / two sections</td><td class="n">74.6% / 67.2%</td><td><b>Missing step</b>: 19 of 90 answers</td></tr>
+    <tr><td>Two SOPs</td><td class="n">19.2%</td><td><b>Mixed SOP</b>: 11 of 90 answers</td></tr>
+  </table>
+  <p class="muted" style="font-size:17px;margin-top:14px;">⚠️ Data check: 310 SOPs have only 309 joins, so at most 309 chunks can hold two SOPs, but the audit says 410.</p>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>7</span></div>
+</section>
+
+<!-- 8. RESULTS -->
+<section class="slide">
+  <div class="kicker">Task 85.3 (a)</div>
+  <h2>Results on the same 90 questions</h2>
+  <div class="legend"><span style="--c:var(--s1)">S1 Fixed</span><span style="--c:var(--s2)">S2 Recursive</span><span style="--c:var(--s3)">S3 Heading-aware</span></div>
+  <div class="grid2">
+    <div class="bars">
+      <p style="margin:6px 0 2px;font-weight:700;">Missing-step answers <span class="muted" style="font-weight:400;font-size:16px;">(errors ÷ 90)</span></p>
+      <div class="row"><span>S1 Fixed</span><div class="track"><div class="bar" style="--c:var(--s1);width:84.4%"></div></div><span class="v">21.1%</span></div>
+      <div class="row"><span>S2 Recursive</span><div class="track"><div class="bar" style="--c:var(--s2);width:57.8%"></div></div><span class="v">14.4%</span></div>
+      <div class="row"><span>S3 Heading</span><div class="track"><div class="bar" style="--c:var(--s3);width:22.2%"></div></div><span class="v">5.6%</span></div>
+      <p style="margin:18px 0 2px;font-weight:700;">Mixed-SOP answers</p>
+      <div class="row"><span>S1 Fixed</span><div class="track"><div class="bar" style="--c:var(--s1);width:48.9%"></div></div><span class="v">12.2%</span></div>
+      <div class="row"><span>S2 Recursive</span><div class="track"><div class="bar" style="--c:var(--s2);width:40%"></div></div><span class="v">10.0%</span></div>
+      <div class="row"><span>S3 Heading</span><div class="track"><div class="bar" style="--c:var(--s3);width:8.9%"></div></div><span class="v">2.2%</span></div>
+    </div>
+    <div>
+      <div class="box good stat" style="margin-bottom:18px;"><div class="big" style="color:var(--green)">−73.7%</div><div class="lbl">missing-step answers, S1 → S3<br><b>(19 − 5) ÷ 19</b></div></div>
+      <div class="box good stat"><div class="big" style="color:var(--green)">−81.8%</div><div class="lbl">mixed-SOP answers, S1 → S3<br><b>(11 − 2) ÷ 11</b></div></div>
+      <p class="muted" style="font-size:17px;">Recall@5: 0.62 → 0.71 → <b>0.86</b> · Faithfulness: 0.84 → 0.88 → <b>0.93</b></p>
+    </div>
+  </div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>8</span></div>
+</section>
+
+<!-- 9. COST -->
+<section class="slide">
+  <div class="kicker">Task 85.3 (b)</div>
+  <h2>Monthly cost: 15,000 questions × Rs. 30 per million tokens</h2>
+  <table>
+    <tr><th>Strategy</th><th class="n">Prompt tokens</th><th class="n">Tokens / month</th><th class="n">Cost / month</th></tr>
+    <tr><td>S1 Fixed</td><td class="n">1,500</td><td class="n">22.50 M</td><td class="n">Rs. 675.00</td></tr>
+    <tr><td>S2 Recursive</td><td class="n">1,350</td><td class="n">20.25 M</td><td class="n">Rs. 607.50</td></tr>
+    <tr class="best"><td>S3 Heading-aware</td><td class="n">2,050</td><td class="n">30.75 M</td><td class="n">Rs. 922.50</td></tr>
+  </table>
+  <div class="grid3" style="margin-top:26px;">
+    <div class="box stat"><div class="big" style="font-size:44px;">+Rs. 247.50</div><div class="lbl">extra per month vs S1</div></div>
+    <div class="box stat"><div class="big" style="font-size:44px;">≈ 3,833</div><div class="lbl">unsafe answers avoided per month</div></div>
+    <div class="box stat good"><div class="big" style="font-size:44px;color:var(--green)">Rs. 0.065</div><div class="lbl">per bad answer avoided</div></div>
+  </div>
+  <p style="margin-top:20px;"><b>Worth it? Yes.</b> One missed isolation step or wrong PPE near 800 °C hot meal can cost a life.</p>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>9</span></div>
+</section>
+
+<!-- 10. HEADINGS -->
+<section class="slide">
+  <div class="kicker">Task 85.4</div>
+  <h2>Why the title + section path helps, and its limit</h2>
+  <div class="grid2">
+    <div>
+      <p style="margin:0 0 8px;"><b>Without header</b> <span class="muted">(never says “kiln”)</span></p>
+      <div class="ribbon" style="font-size:16px;">Aluminised heat-resistant suit. Cooling vest. Full-face respirator…</div>
+      <p style="margin:16px 0 8px;"><b>With header</b> <span class="muted">(S3)</span></p>
+      <div class="ribbon" style="font-size:16px;"><b style="color:var(--green)">[SOP-014: Kiln Entry &gt; 3. PPE]</b><br>Aluminised heat-resistant suit. Cooling vest…</div>
+      <p style="font-size:18px;">✓ Matches both “kiln entry” <b>and</b> “PPE”<br>✓ LLM knows which SOP it is from<br>✓ Answer can cite “SOP-014, Section 3”</p>
+    </div>
+    <div class="box warn"><h3>(b) Very long sections</h3>
+      <p>A 25-step section becomes vague, costly, and may be <b>cut off</b> by the embedding model (~512 tokens).</p>
+      <p style="margin-top:12px;"><b>S3 handles it:</b> split above 600 tokens <b>between sub-steps</b>, and keep the header on every part: <code>[… &gt; 4. Steps (part 1 of 2)]</code></p>
+      <p style="margin-top:12px;"><b>Extra safeguard:</b> if one part is found, add its sibling parts too.</p></div>
+  </div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>10</span></div>
+</section>
+
+<!-- 11. FAIRNESS -->
+<section class="slide">
+  <div class="kicker">Task 85.5</div>
+  <h2>Was the experiment fair? Partly.</h2>
+  <div class="grid2">
+    <div>
+      <p style="margin:0 0 4px;font-weight:700;">Same k = 5, but different amounts of text</p>
+      <div class="bars">
+        <div class="row"><span>S1 · 5 × 300</span><div class="track"><div class="bar" style="--c:var(--s1);width:68%"></div></div><span class="v">1,500</span></div>
+        <div class="row"><span>S2 · 5 × 270</span><div class="track"><div class="bar" style="--c:var(--s2);width:61%"></div></div><span class="v">1,350</span></div>
+        <div class="row"><span>S3 · 5 × 410</span><div class="track"><div class="bar" style="--c:var(--s3);width:93%"></div></div><span class="v">2,050</span></div>
+      </div>
+      <p style="font-size:19px;">S3 read <b>36.7% more</b> text than S1. Part of its win may come from reading more.</p>
+      <p style="font-size:17px;" class="muted">Stats (Fisher test): S1 vs S3 is real (p = 0.004). S2 vs S3 is not proven yet (p = 0.08), because 90 questions are too few.</p>
+    </div>
+    <div>
+      <div class="box info" style="margin-bottom:16px;"><h3>(b) Fair test: same token budget</h3>
+        <p>Fill e.g. 2,050 tokens with the best chunks:<br>S1 → k = 6 · S2 → k = 7 · S3 → k = 5<br>Repeat at 1,000 / 1,500 / 2,500 tokens.</p></div>
+      <div class="box good"><h3>One more test before adoption</h3>
+        <p>~200 <b>new</b> real questions from supervisors, each answer checked step by step by a safety officer. Two weeks in shadow mode first.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>11</span></div>
+</section>
+
+<!-- 12. DEMO -->
+<section class="slide">
+  <div class="kicker">Working demo</div>
+  <h2>I built it and tested it on real text</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1.1fr;">
+    <div>
+      <p style="margin-top:0;">Python project + Streamlit website:</p>
+      <p style="font-size:18.5px;">📄 4 sample cement-plant SOPs<br>✂️ all 3 chunkers coded from scratch<br>🔍 search engine (BM25)<br>✅ 8 test questions checked automatically</p>
+      <div class="box bad" style="margin-top:12px;"><h3>Real bad cut found by S1</h3><p style="font-size:16.5px;">“…let the shell cool until the inside temperature reads <span class="cut">│CUT│</span> below 60 °C…”<br>→ steps 4.2–4.4 (padlock, fuel valve, gas test) lost</p></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Demo result</th><th class="n">S1</th><th class="n">S2</th><th class="n">S3</th></tr>
+        <tr><td>Chunks starting mid-sentence</td><td class="n">11</td><td class="n">0</td><td class="n"><b>0</b></td></tr>
+        <tr><td>Chunks with two SOPs</td><td class="n">3</td><td class="n">3</td><td class="n"><b>0</b></td></tr>
+        <tr class="best"><td>Questions fully answerable</td><td class="n">6/8</td><td class="n">4/8</td><td class="n">8/8</td></tr>
+      </table>
+      <p style="font-size:17px;" class="muted">Kiln PPE question: S2 ❌ (PPE list never says “kiln”) · S3 ✅ (header adds it). <i>Live demo in the app →</i></p>
+      <p style="font-size:16px;"><code>github.com/ForgefriendT/ajanta-chunking-case-study</code></p>
+    </div>
+  </div>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>12</span></div>
+</section>
+
+<!-- 13. RECOMMENDATION -->
+<section class="slide">
+  <div class="kicker">Recommendation</div>
+  <h2>Adopt S3 Heading-aware chunking</h2>
+  <table>
+    <tr><th></th><th>S1 Fixed</th><th>S2 Recursive</th><th>S3 Heading-aware</th></tr>
+    <tr><td>Missing step / Mixed SOP</td><td>21.1% / 12.2%</td><td>14.4% / 10.0%</td><td><b>5.6% / 2.2%</b></td></tr>
+    <tr><td>Cost per month</td><td>Rs. 675</td><td>Rs. 607.50</td><td>Rs. 922.50</td></tr>
+    <tr class="best"><td>Verdict</td><td>Reject</td><td>Fallback</td><td>✅ Adopt</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:22px;">
+    <div class="box good"><h3>Plus 4 improvements</h3><p>① add sibling parts of split sections ② filter by SOP ID ③ answers list step numbers + cite source ④ re-index when an SOP changes</p></div>
+    <div class="box info"><h3>Next step</h3><p>Token-matched re-run + expert-graded pilot. If S3 still wins → roll out plant-wide.</p></div>
+  </div>
+  <p class="center" style="font-size:24px;margin-top:24px;"><b>“The LLM can only answer from what it is given, so give it complete, labelled pieces.”</b></p>
+  <div class="foot"><span>Fauzan Baig · 150096724092</span><span>13</span></div>
+</section>
+
+<!-- 14. THANK YOU -->
+<section class="slide title-slide" style="align-items:center;text-align:center;">
+  <h1>Thank you</h1>
+  <div class="sub" style="margin:18px auto 0;">Questions?</div>
+  <div class="sub" style="margin:46px auto 0;font-size:20px;">Fauzan Baig · Roll No. 150096724092 · B.Tech CSE Sem 5 · Cohort: Elon Musk<br>
+    Code &amp; report: github.com/ForgefriendT/ajanta-chunking-case-study</div>
+</section>
+
+</body>
+</html>
