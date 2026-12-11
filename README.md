@@ -39,7 +39,7 @@ from *how the text was cut*. We compare three ways of cutting:
 📄 **[report/Case_Study_Report.pdf](report/Case_Study_Report.pdf)** (also as [HTML](report/Case_Study_Report.html))
 
 🌐 **Online version:** once GitHub Pages is switched on (Settings → Pages → Branch: `main`, folder `/ (root)`), the report opens at
-`https://<your-github-username>.github.io/ajanta-chunking-case-study/`
+**https://forgefriendt.github.io/ajanta-chunking-case-study/**
 
 It explains every task in plain words, with all calculations, charts, a recommendation, a glossary and viva questions.
 
