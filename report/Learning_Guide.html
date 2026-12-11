@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Learning Guide - Chunking Case Study - Fauzan Baig</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1d1f23; --ink2:#555b66; --ink3:#8a909a; --rule:#e3e5e9; --tint:#f5f6f8;
+          --blue:#1757ac; --blue-t:#eaf2fc; --green:#0b7a3b; --green-t:#e8f6ee; --amber:#9a5b00; --amber-t:#fff5e0;
+          --s1:#257de0; --s2:#f47230; --s3:#00b894; }
+  * { box-sizing:border-box; }
+  html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { margin:0; font-family:"Segoe UI","Inter",Arial,sans-serif; color:var(--ink); font-size:10.5pt; line-height:1.45; }
+  .page { max-width:820px; margin:0 auto; padding:20px 26px; }
+  h1 { font-size:24pt; margin:0 0 4px; }
+  h2 { font-size:15pt; margin:26px 0 10px; display:flex; align-items:center; gap:10px; }
+  h2 .n { background:var(--blue); color:#fff; border-radius:50%; width:28px; height:28px; display:inline-flex;
+          align-items:center; justify-content:center; font-size:11pt; flex:none; }
+  .sub { color:var(--ink2); margin:0 0 6px; }
+  .who { font-size:9pt; color:var(--ink3); }
+  .story { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .story div { border-radius:10px; padding:12px; }
+  .story b { display:block; font-size:9pt; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px; }
+  .problem { background:var(--amber-t); } .problem b { color:var(--amber); }
+  .cause { background:var(--blue-t); } .cause b { color:var(--blue); }
+  .fix { background:var(--green-t); } .fix b { color:var(--green); }
+  .cards { display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; }
+  .card { border:1px solid var(--rule); border-radius:10px; padding:9px 11px; break-inside:avoid; }
+  .card .t { font-weight:700; font-size:10.5pt; }
+  .card .e { font-size:9pt; color:var(--ink3); margin-top:3px; font-style:italic; }
+  .card .d { font-size:9.3pt; margin-top:2px; }
+  .flow { display:flex; align-items:stretch; gap:0; }
+  .flow .box { flex:1; border:1px solid var(--rule); border-radius:9px; padding:8px; font-size:9pt; text-align:center; }
+  .flow .box .big { font-size:17pt; }
+  .flow .box.hl { border:2px solid var(--blue); background:var(--blue-t); }
+  .flow .arr { align-self:center; color:var(--ink3); padding:0 3px; }
+  .strat { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .strat > div { border-radius:10px; border:1px solid var(--rule); padding:10px; border-top:5px solid var(--c); break-inside:avoid; }
+  .strat .name { font-weight:700; }
+  .strat .like { font-size:9pt; color:var(--ink2); margin:3px 0 7px; }
+  .strat .ok { color:var(--green); font-size:9.3pt; } .strat .bad { color:#b3261e; font-size:9.3pt; }
+  .ribbon { font-family:Consolas,Menlo,monospace; font-size:8pt; background:var(--tint); border-radius:6px; padding:6px; line-height:1.35; }
+  .cut { color:#b3261e; font-weight:700; }
+  .numbers { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .num { border:1px solid var(--rule); border-radius:10px; padding:9px; text-align:center; }
+  .num .v { font-size:16pt; font-weight:700; }
+  .num .l { font-size:8.6pt; color:var(--ink2); }
+  table { width:100%; border-collapse:collapse; font-size:9.6pt; }
+  th { text-align:left; color:var(--ink2); border-bottom:1.5px solid var(--ink3); padding:5px 7px; font-size:9pt; }
+  td { border-bottom:1px solid var(--rule); padding:5px 7px; vertical-align:top; }
+  code { font-family:Consolas,Menlo,monospace; background:var(--tint); padding:1px 5px; border-radius:4px; font-size:9pt; }
+  .run { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .run > div { border:1px solid var(--rule); border-radius:10px; padding:10px; }
+  .run .step { font-weight:700; color:var(--blue); }
+  .qa { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .q { border:1px solid var(--rule); border-radius:10px; padding:9px 11px; break-inside:avoid; }
+  .q .qq { font-weight:700; }
+  .q .aa { font-size:9.4pt; color:var(--ink2); margin-top:3px; }
+  .q .star { color:#d28e05; }
+  .tip { background:var(--green-t); border-radius:10px; padding:10px 13px; margin-top:12px; font-size:9.8pt; }
+  @page { size:A4; margin:12mm; }
+  @media print { .page { padding:0; } .pb { break-before:page; } .card,.q,.num,.strat>div,.run>div,.story div { break-inside:avoid; } h2 { break-after:avoid; } }
+</style>
+</head>
+<body><div class="page">
+
+<h1>Learning Guide &#128218;</h1>
+<p class="sub">Chunking Strategies case study &mdash; everything you need, in small pieces. About 10 minutes.</p>
+<p class="who">Fauzan Baig &middot; Roll No. 150096724092 &middot; B.Tech CSE Sem 5 &middot; Cohort: Elon Musk</p>
+
+<!-- 1 -->
+<h2><span class="n">1</span>The whole story in 30 seconds</h2>
+<div class="story">
+  <div class="problem"><b>Problem</b>A cement plant's safety chatbot sometimes <u>forgets a step</u> or <u>mixes up the safety gear</u> of two different jobs.</div>
+  <div class="cause"><b>Cause</b>Before the chatbot reads the manuals, they are cut into small pieces. They were cut in <u>bad places</u>.</div>
+  <div class="fix"><b>Fix</b>Cut along the manual's own headings and put a label on every piece. Errors drop by about <u>75&ndash;80%</u>.</div>
+</div>
+
+<!-- 2 -->
+<h2><span class="n">2</span>Key words (start here if you know nothing)</h2>
+<div class="cards">
+  <div class="card"><div class="t">AI model / LLM</div><div class="d">A program that has read huge amounts of text and can write answers like a human. LLM = Large Language Model.</div><div class="e">e.g. ChatGPT, Claude</div></div>
+  <div class="card"><div class="t">Hallucination</div><div class="d">When an LLM confidently makes something up. Dangerous in safety work.</div><div class="e">e.g. inventing a PPE item</div></div>
+  <div class="card"><div class="t">RAG</div><div class="d">Retrieval-Augmented Generation. First <b>search</b> your documents, then let the LLM answer <b>only from what was found</b>.</div><div class="e">Like an open-book exam</div></div>
+  <div class="card"><div class="t">SOP</div><div class="d">Standard Operating Procedure: a written step-by-step safety instruction. The plant has 310.</div><div class="e">e.g. "Kiln Entry"</div></div>
+  <div class="card"><div class="t">PPE</div><div class="d">Personal Protective Equipment: the safety gear a worker must wear.</div><div class="e">helmet, gloves, harness</div></div>
+  <div class="card"><div class="t">Token</div><div class="d">The unit LLMs count text in. Roughly &frac34; of a word. <b>You pay per token.</b></div><div class="e">"helmets" &asymp; 2 tokens</div></div>
+  <div class="card"><div class="t">Chunk</div><div class="d">One small piece of a document, stored so it can be searched.</div><div class="e">e.g. the PPE section of one SOP</div></div>
+  <div class="card"><div class="t">Chunking</div><div class="d">The way you cut documents into chunks. <b>This whole case study is about this.</b></div><div class="e">where to put the scissors</div></div>
+  <div class="card"><div class="t">Embedding</div><div class="d">Turning text into a list of numbers that captures its meaning, so a computer can find "similar" text.</div><div class="e">"helmet" is close to "hard hat"</div></div>
+  <div class="card"><div class="t">Retrieval &amp; k</div><div class="d">Retrieval = the search step. <b>k</b> = how many chunks it brings back. Here <b>k = 5</b>.</div><div class="e">top 5 search results</div></div>
+  <div class="card"><div class="t">Prompt / context</div><div class="d">Everything sent to the LLM: the question plus the 5 chunks. Bigger prompt = higher cost.</div><div class="e">1,500 to 2,050 tokens here</div></div>
+  <div class="card"><div class="t">Overlap</div><div class="d">Repeating the last bit of one chunk at the start of the next, so nothing is lost at the cut.</div><div class="e">50 tokens in S2</div></div>
+  <div class="card"><div class="t">Recall@5</div><div class="d">Out of all questions, how often did the top 5 contain <b>everything needed</b>? Higher = better.</div><div class="e">0.86 = 86% of the time</div></div>
+  <div class="card"><div class="t">Faithfulness</div><div class="d">How much the answer sticks to the found text without inventing anything. 0 to 1, higher = better.</div><div class="e">S3 = 0.93</div></div>
+  <div class="card"><div class="t">Header / metadata</div><div class="d">An extra label stuck on top of a chunk saying where it came from.</div><div class="e">[SOP-014 Kiln Entry &gt; 3. PPE]</div></div>
+</div>
+
+<!-- 3 -->
+<h2 class="pb"><span class="n">3</span>How the chatbot works</h2>
+<div class="flow">
+  <div class="box"><div class="big">&#128196;</div>310 SOP files</div><div class="arr">&#10140;</div>
+  <div class="box hl"><div class="big">&#9986;&#65039;</div><b>Cut into chunks</b><br>(what we compare)</div><div class="arr">&#10140;</div>
+  <div class="box"><div class="big">&#128290;</div>Turn each chunk into numbers (embedding)</div><div class="arr">&#10140;</div>
+  <div class="box"><div class="big">&#128269;</div>Find best 5 chunks for the question</div><div class="arr">&#10140;</div>
+  <div class="box"><div class="big">&#129302;</div>LLM writes the answer from those 5</div>
+</div>
+<div class="tip">&#128161; <b>The one idea to remember:</b> the LLM can only use what is in those 5 chunks. If step 5 is in a chunk that wasn't found, the answer <b>will</b> miss step 5.</div>
+
+<!-- 4 -->
+<h2><span class="n">4</span>The 3 ways of cutting</h2>
+<div class="strat">
+  <div style="--c:var(--s1)"><div class="name">S1 &middot; Fixed</div>
+    <div class="like">&#9986;&#65039; Cut a ribbon every 30 cm, no matter what is written on it.</div>
+    <div class="ribbon">...4.3 Close the fuel valve. 4.4 Test the <span class="cut">&#9474;CUT&#9474;</span> air for gas. 4.5 Issue permit...</div>
+    <p class="bad">&#10007; cuts sentences, steps, even two SOPs together</p></div>
+  <div style="--c:var(--s2)"><div class="name">S2 &middot; Recursive</div>
+    <div class="like">&#128240; Cut a newspaper between paragraphs, repeat a few lines.</div>
+    <div class="ribbon">...4.4 Test the air for gas. <span class="cut">&#9474;CUT&#9474;</span> 4.4 Test the air for gas. 4.5 Issue permit...</div>
+    <p class="ok">&#10003; never cuts a sentence</p><p class="bad">&#10007; still glues sections / SOPs together</p></div>
+  <div style="--c:var(--s3)"><div class="name">S3 &middot; Heading-aware &#11088;</div>
+    <div class="like">&#128214; Cut a book at its chapter lines and write the chapter name on every page.</div>
+    <div class="ribbon">[SOP-014 Kiln Entry &gt; 4. Steps]<br>4.1 ... 4.7 (whole section together)</div>
+    <p class="ok">&#10003; whole sections, always labelled</p><p class="bad">&#10007; bigger chunks cost a bit more</p></div>
+</div>
+
+<!-- 5 -->
+<h2><span class="n">5</span>The 5 numbers to remember</h2>
+<div class="numbers">
+  <div class="num"><div class="v">24%</div><div class="l">of S1 chunks start mid-sentence</div></div>
+  <div class="num"><div class="v">73.7%</div><div class="l">fewer missing-step answers (S1&rarr;S3)</div></div>
+  <div class="num"><div class="v">81.8%</div><div class="l">fewer mixed-SOP answers (S1&rarr;S3)</div></div>
+  <div class="num"><div class="v">Rs 922.50</div><div class="l">S3 cost per month (S1: Rs 675)</div></div>
+  <div class="num"><div class="v">+36.7%</div><div class="l">more text S3 got than S1 (why the test isn't fully fair)</div></div>
+</div>
+
+<!-- 6 -->
+<h2><span class="n">6</span>The only 4 formulas</h2>
+<table>
+  <tr><th>What</th><th>Formula</th><th>Example</th></tr>
+  <tr><td>Defect %</td><td><code>bad chunks &divide; all chunks &times; 100</code></td><td>2,350 &divide; 9,800 = <b>23.98%</b></td></tr>
+  <tr><td>Error rate</td><td><code>wrong answers &divide; 90</code></td><td>19 &divide; 90 = <b>21.1%</b></td></tr>
+  <tr><td>Relative reduction</td><td><code>(before &minus; after) &divide; before</code></td><td>(19 &minus; 5) &divide; 19 = <b>73.7%</b></td></tr>
+  <tr><td>Monthly cost</td><td><code>15,000 &times; tokens &divide; 1,000,000 &times; 30</code></td><td>15,000 &times; 2,050 &rarr; <b>Rs 922.50</b></td></tr>
+</table>
+
+<!-- 7 -->
+<h2 class="pb"><span class="n">7</span>Run it on your laptop</h2>
+<div class="run">
+  <div><div class="step">1 &middot; Get Python</div>Install from <b>python.org</b> (3.10 or newer). On Windows tick <b>"Add Python to PATH"</b>.</div>
+  <div><div class="step">2 &middot; Unzip</div>Unzip <code>ajanta-chunking-case-study.zip</code>, open the folder, open a terminal there (Windows: type <code>cmd</code> in the folder's address bar).</div>
+  <div><div class="step">3 &middot; Run</div><code>python run_all.py</code><br>Windows, if that fails: <code>py run_all.py</code><br>Results appear in <b>outputs/</b>.</div>
+</div>
+
+<h3 style="margin:16px 0 6px;">What each file does</h3>
+<table>
+  <tr><th>File</th><th>In one line</th></tr>
+  <tr><td><code>run_all.py</code></td><td>Press-play button: runs step 1, then step 2.</td></tr>
+  <tr><td><code>step1_case_study_calculations.py</code></td><td>Does all the exam maths using the numbers from the question.</td></tr>
+  <tr><td><code>step2_chunking_demo.py</code></td><td>Actually cuts 4 sample SOPs three ways and tests them with 8 questions.</td></tr>
+  <tr><td><code>chunking_lab/fixed_chunker.py</code> &middot; <code>recursive_chunker.py</code> &middot; <code>heading_aware_chunker.py</code></td><td>The three "scissors" (S1, S2, S3).</td></tr>
+  <tr><td><code>chunking_lab/boundary_auditor.py</code></td><td>Checks every chunk for bad cuts.</td></tr>
+  <tr><td><code>chunking_lab/keyword_search.py</code></td><td>A mini search engine that finds the best chunks.</td></tr>
+  <tr><td><code>chunking_lab/settings.py</code></td><td>All the numbers (sizes, k, price) in one place; change them here.</td></tr>
+  <tr><td><code>outputs/chunks_*.txt</code></td><td>Open these to <b>see</b> every chunk each strategy made.</td></tr>
+</table>
+<div class="tip">&#127919; <b>Try this in the viva:</b> open <code>outputs/chunks_S1_Fixed.txt</code> and show how chunk 2 ends in the middle of step 4.1. Then open <code>chunks_S3_Heading_aware.txt</code> and show the clean labelled sections.</div>
+
+<!-- 8 -->
+<h2><span class="n">8</span>Most important viva questions</h2>
+<div class="qa">
+  <div class="q"><div class="qq"><span class="star">&#9733;</span> What is RAG?</div><div class="aa">The LLM first searches our documents, then answers only from what it found, like an open-book exam. This stops it making things up.</div></div>
+  <div class="q"><div class="qq"><span class="star">&#9733;</span> What is chunking and why do we need it?</div><div class="aa">Cutting documents into small pieces. Whole manuals are too big and costly to send, and small pieces make search more precise.</div></div>
+  <div class="q"><div class="qq"><span class="star">&#9733;</span> Why does fixed chunking cause missing steps?</div><div class="aa">It cuts every 300 tokens blindly, so a step list gets split. The second half has no SOP name, isn't found, and its steps never reach the LLM.</div></div>
+  <div class="q"><div class="qq"><span class="star">&#9733;</span> Why does S1 mix two SOPs? How do you fix it?</div><div class="aa">All files are joined into one text, so one chunk can hold the end of one SOP and the start of the next. Fix: chunk each file separately.</div></div>
+  <div class="q"><div class="qq"><span class="star">&#9733;</span> Why does adding the title and section help?</div><div class="aa">A PPE list never says "kiln entry". The label <i>[Kiln Entry &gt; PPE]</i> adds those words, so search finds it and the LLM knows which SOP it belongs to.</div></div>
+  <div class="q"><div class="qq"><span class="star">&#9733;</span> Is S3 worth the extra cost?</div><div class="aa">Yes. Rs 247.50 more a month prevents about 3,800 unsafe answers a month. One missed safety step could cost a life.</div></div>
+  <div class="q"><div class="qq"><span class="star">&#9733;</span> Was the comparison fair?</div><div class="aa">Not fully. k = 5 for all, but S3 chunks are bigger, so S3's LLM read 36.7% more text. Fair test: give everyone the same token budget.</div></div>
+  <div class="q"><div class="qq">What goes wrong with very long sections in S3?</div><div class="aa">They become vague and costly, and may be cut off by the embedding model. S3 splits them between steps and keeps the label on each part.</div></div>
+  <div class="q"><div class="qq">What does overlap fix, and what doesn't it fix?</div><div class="aa">It saves facts sitting right on a cut. It doesn't stop a chunk mixing two sections or two SOPs.</div></div>
+  <div class="q"><div class="qq">Are 90 questions enough?</div><div class="aa">Enough to show S3 beats S1 (p &lt; 0.05), but not to prove S3 beats S2. We'd need about 300 questions.</div></div>
+  <div class="q"><div class="qq">What would you test before going live?</div><div class="aa">A pilot with new real questions from workers, every answer checked step by step by a safety officer.</div></div>
+  <div class="q"><div class="qq">Something interesting you found?</div><div class="aa">310 SOPs have only 309 joins, so at most 309 chunks can hold two SOPs, but the table says 410. The data needs checking.</div></div>
+</div>
+<div class="tip">&#9733; = learn these first. If you only remember one sentence: <b>"Cut along the document's structure and label every chunk; the LLM can only answer from what it is given."</b></div>
+
+</div></body></html>
